@@ -23,6 +23,7 @@ export default function AppLayout() {
       <Stack.Screen name="recipe/[id]" options={{ title: '' }} />
       <Stack.Screen name="profile/edit" options={{ title: 'Mon profil' }} />
       <Stack.Screen name="premium" options={{ title: '', presentation: 'modal' }} />
+      <Stack.Screen name="safety" options={{ title: 'Sécurité' }} />
     </Stack>
   );
 }

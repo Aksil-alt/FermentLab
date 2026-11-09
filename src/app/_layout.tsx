@@ -39,20 +39,23 @@ export default function RootLayout() {
 
   if (!initialized) return null;
 
+  // Where to send the user when they land on a screen they can't see yet.
+  const fallback = !hasSeenOnboarding ? '/onboarding' : session ? '/' : '/sign-in';
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <SafeAreaProvider>
         <StatusBar style={isDark ? 'light' : 'dark'} />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
-          <Stack.Protected guard={!hasSeenOnboarding}>
+          <Stack.Protected guard={!hasSeenOnboarding} redirectTo={fallback}>
             <Stack.Screen name="onboarding" />
           </Stack.Protected>
 
-          <Stack.Protected guard={hasSeenOnboarding && !session}>
+          <Stack.Protected guard={hasSeenOnboarding && !session} redirectTo={fallback}>
             <Stack.Screen name="(auth)" />
           </Stack.Protected>
 
-          <Stack.Protected guard={hasSeenOnboarding && !!session}>
+          <Stack.Protected guard={hasSeenOnboarding && !!session} redirectTo={fallback}>
             <Stack.Screen name="(app)" />
           </Stack.Protected>
 

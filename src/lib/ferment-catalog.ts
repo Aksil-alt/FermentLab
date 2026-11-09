@@ -1,4 +1,4 @@
-import type { Difficulty, FermentCategory, FermentationStatus, UserLevel } from '@/types';
+import type { Difficulty, FermentCategory, FermentationStatus, RecipeFamily, UserLevel } from '@/types';
 
 export interface CategoryInfo {
   label: string;
@@ -106,7 +106,25 @@ export const LEVEL_LABELS: Record<UserLevel, string> = {
 };
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
-  facile: 'Facile',
-  moyen: 'Moyen',
-  difficile: 'Difficile',
+  debutant: 'Débutant',
+  intermediaire: 'Intermédiaire',
+  avance: 'Avancé',
 };
+
+export const FAMILY_LABELS: Record<RecipeFamily, { label: string; emoji: string }> = {
+  boisson: { label: 'Boissons', emoji: '🥤' },
+  legume: { label: 'Légumes', emoji: '🥬' },
+  laitier: { label: 'Laitiers', emoji: '🧀' },
+  autre: { label: 'Autres', emoji: '🫘' },
+};
+
+/** « 7 à 12 jours », « 2 jours », « 4 à 8 semaines »… */
+export function formatDurationRange(min: number, max: number) {
+  const unit = (n: number) => (n >= 28 && n % 7 === 0 ? { n: n / 7, u: 'semaine' } : { n, u: 'jour' });
+  const a = unit(min);
+  const b = unit(max);
+  const plural = (n: number, u: string) => (n > 1 ? `${u}s` : u);
+  if (min === max) return `${a.n} ${plural(a.n, a.u)}`;
+  if (a.u === b.u) return `${a.n} à ${b.n} ${plural(b.n, b.u)}`;
+  return `${min} à ${max} jours`;
+}

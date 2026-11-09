@@ -26,7 +26,7 @@ const START_OPTIONS = [
 export default function NewFermentation() {
   const { colors } = useTheme();
   const { recipeId } = useLocalSearchParams<{ recipeId?: string }>();
-  const { recipe } = useRecipe(recipeId);
+  const { recipe, content } = useRecipe(recipeId);
   const create = useFermentationStore((s) => s.create);
 
   const [category, setCategory] = useState<FermentCategory | null>(null);
@@ -46,9 +46,9 @@ export default function NewFermentation() {
     if (!recipe) return;
     setCategory(recipe.category);
     setTitle(recipe.title);
-    setDurationDays(String(recipe.duration_days));
-    if (recipe.ingredients.length) setIngredients(recipe.ingredients);
-  }, [recipe]);
+    setDurationDays(String(recipe.duration_max_days));
+    if (content?.ingredients.length) setIngredients(content.ingredients);
+  }, [recipe, content]);
 
   const duration = Number(durationDays) || (category ? CATEGORIES[category].defaultDays : 0);
   const startedAt = addDays(new Date(), -daysAgo);

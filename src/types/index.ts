@@ -22,7 +22,9 @@ export type FermentCategory =
 export type FermentationStatus = 'en_cours' | 'reussie' | 'ratee' | 'abandonnee';
 export type EntryKind = 'note' | 'mesure' | 'photo' | 'etape';
 export type AnalysisVerdict = 'sain' | 'a_surveiller' | 'probleme';
-export type Difficulty = 'facile' | 'moyen' | 'difficile';
+export type Difficulty = 'debutant' | 'intermediaire' | 'avance';
+export type RecipeFamily = 'boisson' | 'legume' | 'laitier' | 'autre';
+export type Severity = 'info' | 'warning' | 'danger';
 
 export interface Ingredient {
   name: string;
@@ -103,24 +105,45 @@ export interface PhotoAnalysis {
   created_at: string;
 }
 
+/** Fiche « vitrine » d'une recette : visible par tous, même verrouillée. */
 export interface Recipe {
   id: string;
   author_id: string | null;
+  slug: string;
   title: string;
-  summary: string | null;
+  description: string | null;
   category: FermentCategory;
+  family: RecipeFamily;
   difficulty: Difficulty;
   prep_minutes: number | null;
-  duration_days: number;
+  duration_min_days: number;
+  duration_max_days: number;
+  yield: string | null;
   temp_min_c: number | null;
   temp_max_c: number | null;
+  success_rate: number | null;
   equipment: string[];
-  ingredients: Ingredient[];
-  steps: RecipeStep[];
   image_path: string | null;
   is_public: boolean;
   is_premium: boolean;
+  sort_order: number;
   created_at: string;
+}
+
+export interface TroubleshootingItem {
+  problem: string;
+  cause: string;
+  solution: string;
+  severity: Severity;
+}
+
+/** Contenu d'une recette : renvoyé par Supabase seulement si l'utilisateur y a accès. */
+export interface RecipeContent {
+  recipe_id: string;
+  ingredients: Ingredient[];
+  steps: RecipeStep[];
+  tips: string[];
+  troubleshooting: TroubleshootingItem[];
 }
 
 export interface UserStats {

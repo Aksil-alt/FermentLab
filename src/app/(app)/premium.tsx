@@ -5,6 +5,7 @@ import { Alert, Pressable, Text, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
+import { FREE_AI_ANALYSES_PER_MONTH, PREMIUM_PERKS } from '@/content/premium';
 import { useTheme } from '@/hooks/use-theme';
 import {
   getPremiumPackages,
@@ -16,12 +17,6 @@ import { useAuthStore, useIsPremium } from '@/stores/auth-store';
 
 type Pkg = Awaited<ReturnType<typeof getPremiumPackages>>[number];
 
-const PERKS = [
-  { icon: 'sparkles', title: 'Analyse IA illimitée', body: 'Détection de moisissures et conseils sur chaque photo.' },
-  { icon: 'book', title: 'Recettes exclusives', body: 'Tempeh, fromages affinés, miso… par des experts.' },
-  { icon: 'stats-chart', title: 'Statistiques avancées', body: 'Réussite par type, tendances et températures.' },
-  { icon: 'storefront', title: 'Vendre sur la marketplace', body: 'Proposez vos starters, kits et bocaux.' },
-] as const;
 
 export default function Premium() {
   const { colors } = useTheme();
@@ -96,7 +91,7 @@ export default function Premium() {
       </View>
 
       <View className="mt-8 gap-5">
-        {PERKS.map((p) => (
+        {PREMIUM_PERKS.map((p) => (
           <View key={p.title} className="flex-row items-start">
             <View className="h-11 w-11 items-center justify-center rounded-2xl bg-moss-100 dark:bg-moss-900">
               <Ionicons name={p.icon} size={20} color={colors.primary} />
@@ -130,6 +125,12 @@ export default function Premium() {
             );
           })}
         </View>
+      ) : null}
+
+      {!isPremium ? (
+        <Text className="mt-8 text-center text-sm text-bark-600 dark:text-linen-400">
+          Version gratuite : recettes de base et {FREE_AI_ANALYSES_PER_MONTH} analyses photo par mois.
+        </Text>
       ) : null}
 
       {!isPurchasesAvailable && !isPremium ? (
