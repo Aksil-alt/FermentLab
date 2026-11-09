@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "FermentLab",
+    "slug": "fermentlab",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.fermentlab.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#EFE8DA",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.fermentlab.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-image",
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "FermentLab accède à vos photos pour documenter vos fermentations.",
+          "cameraPermission": "FermentLab utilise l’appareil photo pour photographier vos fermentations."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#4F6B3A"
+        }
+      ]
+    ],
+    "scheme": "fermentlab",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

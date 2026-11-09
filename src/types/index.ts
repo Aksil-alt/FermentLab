@@ -1,0 +1,138 @@
+// Types métier, alignés sur supabase/migrations/20261112000000_init.sql.
+// Astuce : une fois le projet Supabase lié, `npx supabase gen types typescript`
+// peut générer les types exacts de la base.
+
+export type UserLevel = 'debutant' | 'intermediaire' | 'expert';
+
+export type FermentCategory =
+  | 'kombucha'
+  | 'kefir_eau'
+  | 'kefir_lait'
+  | 'kimchi'
+  | 'choucroute'
+  | 'legumes_lactofermentes'
+  | 'miso'
+  | 'tempeh'
+  | 'levain'
+  | 'fromage_vegetal'
+  | 'vinaigre'
+  | 'hydromel'
+  | 'autre';
+
+export type FermentationStatus = 'en_cours' | 'reussie' | 'ratee' | 'abandonnee';
+export type EntryKind = 'note' | 'mesure' | 'photo' | 'etape';
+export type AnalysisVerdict = 'sain' | 'a_surveiller' | 'probleme';
+export type Difficulty = 'facile' | 'moyen' | 'difficile';
+
+export interface Ingredient {
+  name: string;
+  quantity?: string;
+}
+
+export interface RecipeStep {
+  day?: number;
+  title: string;
+  body: string;
+}
+
+export interface Profile {
+  id: string;
+  username: string | null;
+  display_name: string | null;
+  avatar_path: string | null;
+  bio: string | null;
+  level: UserLevel;
+  favorite_categories: FermentCategory[];
+  is_premium: boolean;
+  premium_expires_at: string | null;
+  onboarded: boolean;
+  created_at: string;
+}
+
+export interface Fermentation {
+  id: string;
+  user_id: string;
+  recipe_id: string | null;
+  title: string;
+  category: FermentCategory;
+  status: FermentationStatus;
+  started_at: string;
+  expected_end_at: string | null;
+  ended_at: string | null;
+  ingredients: Ingredient[];
+  vessel: string | null;
+  notes: string | null;
+  cover_photo_path: string | null;
+  rating: number | null;
+  is_public: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FermentationEntry {
+  id: string;
+  fermentation_id: string;
+  user_id: string;
+  kind: EntryKind;
+  logged_at: string;
+  temperature_c: number | null;
+  ph: number | null;
+  observation: string | null;
+  photo_path: string | null;
+  created_at: string;
+}
+
+export interface AnalysisFinding {
+  label: string;
+  severity: 'info' | 'warning' | 'danger';
+  detail: string;
+}
+
+export interface PhotoAnalysis {
+  id: string;
+  fermentation_id: string;
+  entry_id: string | null;
+  photo_path: string;
+  verdict: AnalysisVerdict;
+  confidence: number | null;
+  mold_detected: boolean;
+  kahm_detected: boolean;
+  findings: AnalysisFinding[];
+  summary: string;
+  advice: string | null;
+  created_at: string;
+}
+
+export interface Recipe {
+  id: string;
+  author_id: string | null;
+  title: string;
+  summary: string | null;
+  category: FermentCategory;
+  difficulty: Difficulty;
+  prep_minutes: number | null;
+  duration_days: number;
+  temp_min_c: number | null;
+  temp_max_c: number | null;
+  equipment: string[];
+  ingredients: Ingredient[];
+  steps: RecipeStep[];
+  image_path: string | null;
+  is_public: boolean;
+  is_premium: boolean;
+  created_at: string;
+}
+
+export interface UserStats {
+  total: number;
+  in_progress: number;
+  succeeded: number;
+  failed: number;
+  success_rate: number | null;
+}
+
+export type NewFermentation = Pick<Fermentation, 'title' | 'category' | 'started_at'> &
+  Partial<Pick<Fermentation, 'recipe_id' | 'expected_end_at' | 'ingredients' | 'vessel' | 'notes' | 'is_public'>>;
+
+export type NewEntry = Pick<FermentationEntry, 'fermentation_id' | 'kind'> &
+  Partial<Pick<FermentationEntry, 'temperature_c' | 'ph' | 'observation' | 'logged_at'>>;

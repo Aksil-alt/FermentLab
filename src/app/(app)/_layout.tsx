@@ -1,0 +1,28 @@
+import { Stack } from 'expo-router';
+
+import { useTheme } from '@/hooks/use-theme';
+
+export default function AppLayout() {
+  const { colors } = useTheme();
+
+  return (
+    <Stack
+      screenOptions={{
+        headerShadowVisible: false,
+        headerStyle: { backgroundColor: colors.background },
+        headerTintColor: colors.primary,
+        headerTitleStyle: { color: colors.text, fontWeight: '600' },
+        headerBackButtonDisplayMode: 'minimal',
+        contentStyle: { backgroundColor: colors.background },
+      }}
+    >
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="fermentation/new" options={{ title: 'Nouvelle fermentation', presentation: 'modal' }} />
+      <Stack.Screen name="fermentation/[id]/index" options={{ title: '' }} />
+      <Stack.Screen name="fermentation/[id]/entry" options={{ title: 'Ajouter au journal', presentation: 'modal' }} />
+      <Stack.Screen name="recipe/[id]" options={{ title: '' }} />
+      <Stack.Screen name="profile/edit" options={{ title: 'Mon profil' }} />
+      <Stack.Screen name="premium" options={{ title: '', presentation: 'modal' }} />
+    </Stack>
+  );
+}

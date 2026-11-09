@@ -1,0 +1,102 @@
+# 🫙 FermentLab
+
+Application mobile de suivi de fermentation maison : kombucha, kéfir, kimchi, miso, tempeh, levain, fromages végétaux…
+Journal de bord, analyse photo par IA, rappels intelligents, recettes et communauté.
+
+**Stack** : Expo SDK 58 · Expo Router · NativeWind 4 (Tailwind) · Supabase (Auth, Postgres, Storage, Realtime, Edge Functions) · Zustand · OpenAI Vision · RevenueCat.
+
+## Structure
+
+```
+FermentLab/
+├── src/
+│   ├── app/                      # Écrans (Expo Router : 1 fichier = 1 route)
+│   │   ├── _layout.tsx           # Racine : thème, session, routes protégées
+│   │   ├── onboarding.tsx
+│   │   ├── (auth)/               # Connexion / inscription (email + Google)
+│   │   └── (app)/                # Zone connectée
+│   │       ├── (tabs)/           # Accueil, Recettes, Journal, Profil
+│   │       ├── fermentation/     # Création, détail, ajout au journal (+ IA)
+│   │       ├── recipe/[id].tsx
+│   │       ├── profile/edit.tsx
+│   │       └── premium.tsx
+│   ├── components/               # UI réutilisable (ui/, fermentation/, recipe/, auth/)
+│   ├── hooks/                    # use-theme, use-recipes, use-stats, use-signed-url
+│   ├── lib/                      # supabase, auth, ai, purchases, notifications, storage…
+│   ├── stores/                   # Zustand : auth, fermentations, préférences
+│   └── types/                    # Types métier
+├── supabase/
+│   ├── migrations/               # Schéma SQL complet + RLS + Storage
+│   ├── seed.sql                  # Recettes de départ
+│   └── functions/
+│       ├── analyze-photo/        # OpenAI Vision (clé côté serveur)
+│       └── revenuecat-webhook/   # Synchronise le statut Premium
+├── global.css · tailwind.config.js · babel.config.js · metro.config.js
+└── app.json
+```
+
+## Démarrage
+
+### 1. Installer
+```bash
+npm install
+```
+
+### 2. Créer le projet Supabase
+1. Créez un projet gratuit sur [supabase.com](https://supabase.com).
+2. **SQL Editor** : exécutez `supabase/migrations/20261112000000_init.sql`, puis `supabase/seed.sql`.
+3. Copiez `.env.example` en `.env.local` et renseignez l'URL et la *publishable key* (Project Settings > API).
+
+### 3. Lancer
+```bash
+npx expo start
+```
+Scannez le QR code avec **Expo Go** (Android/iOS) ou appuyez sur `w` pour le web.
+
+> Dans Expo Go, tout fonctionne sauf la connexion Google et RevenueCat, qui demandent un *development build* :
+> `npx expo run:android` ou `npx eas-cli@latest build --profile development`.
+
+## Fonctions serveur
+
+### Analyse IA des photos (OpenAI Vision)
+La clé OpenAI ne doit **jamais** être dans l'app : elle reste dans une Edge Function.
+```bash
+npx supabase login
+npx supabase link --project-ref <ref-du-projet>
+npx supabase secrets set OPENAI_API_KEY=sk-...
+npx supabase functions deploy analyze-photo
+```
+Quota : 3 analyses gratuites par mois, illimitées en Premium (fonction SQL `ai_analyses_remaining`).
+
+### Connexion Google
+Supabase > Authentication > Providers > Google (identifiants OAuth Google Cloud), puis ajoutez
+`fermentlab://auth/callback` dans **Authentication > URL Configuration > Redirect URLs**.
+
+### Premium (RevenueCat)
+1. Créez le projet RevenueCat, un *entitlement* `premium` et une *offering* par défaut.
+2. Renseignez `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
+3. Webhook :
+   ```bash
+   npx supabase secrets set REVENUECAT_WEBHOOK_SECRET=<secret>
+   npx supabase functions deploy revenuecat-webhook --no-verify-jwt
+   ```
+   Dans RevenueCat > Webhooks : URL `https://<ref>.supabase.co/functions/v1/revenuecat-webhook`, en-tête `Authorization: Bearer <secret>`.
+
+Le statut Premium n'est modifiable que par le serveur (trigger `protect_premium_columns`).
+
+## Feuille de route
+- [x] Schéma complet (fermentations, journal, analyses IA, recettes, communauté, messagerie, marketplace, commandes)
+- [x] Auth email + Google, profil, onboarding
+- [x] Accueil, création et détail de fermentation, journal avec photos, timeline
+- [x] Analyse IA, rappels intelligents, recettes avec filtres et favoris, statistiques, mode sombre
+- [x] Paywall RevenueCat
+- [ ] Écrans Communauté (feed, likes, commentaires) : tables, RLS et Realtime déjà en place
+- [ ] Messagerie d'échange de starters (`start_conversation` déjà en place)
+- [ ] Marketplace + paiements Stripe Connect (tables `listings` / `orders` déjà en place)
+- [ ] Création de recettes personnelles
+
+## Scripts
+```bash
+npm run typecheck   # vérification TypeScript
+npx expo-doctor     # diagnostic des dépendances
+```
