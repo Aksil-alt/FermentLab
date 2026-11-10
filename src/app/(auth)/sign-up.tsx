@@ -1,4 +1,4 @@
-import { Link, router } from 'expo-router';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Text, View } from 'react-native';
 
@@ -69,20 +69,15 @@ export default function SignUp() {
 
       <Button title="Créer mon compte" onPress={submit} loading={loading} />
 
-      <View className="my-6 flex-row items-center gap-3">
-        <View className="h-px flex-1 bg-linen-300 dark:bg-bark-700" />
-        <Text className="text-sm text-bark-600 dark:text-linen-400">ou</Text>
-        <View className="h-px flex-1 bg-linen-300 dark:bg-bark-700" />
-      </View>
-
       <GoogleButton />
 
-      <View className="mt-8 flex-row justify-center">
-        <Text className="text-base text-bark-600 dark:text-linen-400">Déjà inscrit ? </Text>
-        <Link href="/sign-in" className="text-base font-semibold text-moss-700 dark:text-moss-300">
-          Se connecter
-        </Link>
-      </View>
+      <Text className="mb-2 mt-8 text-center text-base text-bark-600 dark:text-linen-400">Déjà inscrit ?</Text>
+      <Button
+        title="Se connecter"
+        variant="ghost"
+        icon="log-in-outline"
+        onPress={() => (router.canGoBack() ? router.back() : router.replace('/sign-in'))}
+      />
     </Screen>
   );
 }

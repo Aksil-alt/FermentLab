@@ -50,3 +50,6 @@ yarn-error.*
 # Supabase CLI
 supabase/.temp/
 supabase/.branches/
+
+# Claude Code (local)
+.claude/
