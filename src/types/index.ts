@@ -47,8 +47,40 @@ export interface Profile {
   favorite_categories: FermentCategory[];
   is_premium: boolean;
   premium_expires_at: string | null;
+  role: UserRole;
   onboarded: boolean;
   created_at: string;
+}
+
+export type UserRole = 'user' | 'admin';
+
+export interface AdminStats {
+  users: number;
+  users_7d: number;
+  premium: number;
+  admins: number;
+  fermentations: number;
+  fermentations_active: number;
+  fermentations_public: number;
+  entries_7d: number;
+  analyses_month: number;
+  recipes: number;
+  recipes_premium: number;
+  recipes_community: number;
+}
+
+export interface AdminUser {
+  id: string;
+  email: string;
+  username: string | null;
+  display_name: string | null;
+  role: UserRole;
+  level: UserLevel;
+  is_premium: boolean;
+  premium_expires_at: string | null;
+  created_at: string;
+  last_sign_in_at: string | null;
+  fermentation_count: number;
 }
 
 export interface Fermentation {

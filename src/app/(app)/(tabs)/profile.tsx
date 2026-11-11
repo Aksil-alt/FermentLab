@@ -12,7 +12,7 @@ import { useStats } from '@/hooks/use-stats';
 import { useTheme } from '@/hooks/use-theme';
 import { CATEGORIES, LEVEL_LABELS } from '@/lib/ferment-catalog';
 import { BUCKETS, publicUrl } from '@/lib/supabase';
-import { useAuthStore, useIsPremium } from '@/stores/auth-store';
+import { useAuthStore, useIsAdmin, useIsPremium } from '@/stores/auth-store';
 import { useFermentationStore } from '@/stores/fermentation-store';
 import { type ThemePreference, useSettingsStore } from '@/stores/settings-store';
 
@@ -39,6 +39,7 @@ export default function Profile() {
   const signOut = useAuthStore((s) => s.signOut);
   const resetFermentations = useFermentationStore((s) => s.reset);
   const isPremium = useIsPremium();
+  const isAdmin = useIsAdmin();
   const stats = useStats();
   const theme = useSettingsStore((s) => s.theme);
   const setTheme = useSettingsStore((s) => s.setTheme);
@@ -54,6 +55,7 @@ export default function Profile() {
         <View className="mt-3 flex-row gap-2">
           <Badge label={LEVEL_LABELS[profile?.level ?? 'debutant']} tone="success" />
           {isPremium ? <Badge label="★ Premium" tone="premium" /> : null}
+          {isAdmin ? <Badge label="Admin" tone="danger" /> : null}
         </View>
         {profile?.bio ? <Text className="mt-3 text-center text-base text-bark-700 dark:text-linen-200">{profile.bio}</Text> : null}
       </View>
@@ -88,7 +90,18 @@ export default function Profile() {
         <Row icon="person-outline" label="Modifier mon profil" onPress={() => router.push('/profile/edit')} />
         <View className="h-px bg-linen-200 dark:bg-bark-700" />
         <Row icon="star-outline" label={isPremium ? 'Gérer mon abonnement' : 'Passer à Premium'} onPress={() => router.push('/premium')} />
+        <View className="h-px bg-linen-200 dark:bg-bark-700" />
+        <Row icon="shield-checkmark-outline" label="Conseils de sécurité" onPress={() => router.push('/safety')} />
       </Card>
+
+      {isAdmin ? (
+        <>
+          <SectionHeader title="Administration" />
+          <Card className="py-1">
+            <Row icon="speedometer-outline" label="Tableau de bord admin" onPress={() => router.push('/admin')} />
+          </Card>
+        </>
+      ) : null}
 
       <Text className="mb-4 mt-6 text-center text-xs text-bark-600 dark:text-linen-400">{session?.user.email}</Text>
       <Button

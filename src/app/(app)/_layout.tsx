@@ -1,9 +1,11 @@
 import { Stack } from 'expo-router';
 
 import { useTheme } from '@/hooks/use-theme';
+import { useIsAdmin } from '@/stores/auth-store';
 
 export default function AppLayout() {
   const { colors } = useTheme();
+  const isAdmin = useIsAdmin();
 
   return (
     <Stack
@@ -24,6 +26,14 @@ export default function AppLayout() {
       <Stack.Screen name="profile/edit" options={{ title: 'Mon profil' }} />
       <Stack.Screen name="premium" options={{ title: '', presentation: 'modal' }} />
       <Stack.Screen name="safety" options={{ title: 'Sécurité' }} />
+
+      {/* Panneau admin : invisible et inaccessible pour les autres comptes (et protégé côté base). */}
+      <Stack.Protected guard={isAdmin} redirectTo="/">
+        <Stack.Screen name="admin/index" options={{ title: 'Administration' }} />
+        <Stack.Screen name="admin/recipes" options={{ title: 'Recettes' }} />
+        <Stack.Screen name="admin/recipe/[id]" options={{ title: '' }} />
+        <Stack.Screen name="admin/users" options={{ title: 'Utilisateurs' }} />
+      </Stack.Protected>
     </Stack>
   );
 }

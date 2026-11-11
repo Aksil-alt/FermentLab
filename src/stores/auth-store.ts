@@ -69,6 +69,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 }));
 
+export const useIsAdmin = () => useAuthStore((s) => s.profile?.role === 'admin');
+
 export const useIsPremium = () =>
   useAuthStore((s) => {
     const p = s.profile;
