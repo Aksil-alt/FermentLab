@@ -1,4 +1,4 @@
-import 'expo-sqlite/localStorage/install';
+import { kvStorage } from '@/lib/kv-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
@@ -22,7 +22,7 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: 'fermentlab-settings',
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(() => kvStorage),
     },
   ),
 );

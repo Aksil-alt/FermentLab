@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FermentLab · Aperçu téléphone</title>
+<!--
+  Aperçu de la VRAIE application dans un cadre de téléphone, sur PC.
+  1. Lancer le serveur :  npx expo start
+  2. Double-cliquer sur ce fichier (ou l'ouvrir dans Chrome / Edge).
+-->
+<style>
+  :root { --bg: #EFE8DA; --fg: #26211C; --muted: #6E6457; --frame: #1D1915; --accent: #4F6B3A; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #171411; --fg: #F5F0E6; --muted: #A89C8C; --frame: #050404; --accent: #A3BC80; } }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--fg); font: 14px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif;
+         display: flex; align-items: center; justify-content: center; gap: 40px; padding: 20px; }
+  .side { max-width: 260px; }
+  .side h1 { font-size: 22px; margin: 0 0 8px; }
+  .side p { color: var(--muted); margin: 0 0 14px; }
+  .side button { font: inherit; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--muted); background: transparent; color: var(--fg); cursor: pointer; margin: 0 6px 8px 0; }
+  .side button:hover { border-color: var(--accent); color: var(--accent); }
+  .phone { position: relative; width: 414px; height: min(896px, calc(100vh - 40px)); aspect-ratio: 414 / 896;
+           background: var(--frame); border-radius: 56px; padding: 12px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.45), inset 0 0 0 2px #3a332b; flex: none; }
+  .island { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 120px; height: 34px; background: #000; border-radius: 20px; z-index: 2; pointer-events: none; }
+  iframe { width: 100%; height: 100%; border: 0; border-radius: 44px; background: #FBF9F4; display: block; }
+  .error { position: absolute; inset: 12px; border-radius: 44px; background: #FBF9F4; color: #26211C; display: none;
+           flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; gap: 10px; }
+  .error code { background: #EFE8DA; padding: 4px 8px; border-radius: 6px; }
+  @media (max-width: 760px) { .side { display: none; } }
+</style>
+</head>
+<body>
+  <div class="side">
+    <h1>🫙 FermentLab</h1>
+    <p>La vraie application, comme sur un téléphone. Chaque modification du code s’affiche ici automatiquement.</p>
+    <button type="button" id="reload">↻ Recharger l’appli</button>
+    <button type="button" id="size">📱 Petit écran</button>
+    <p style="margin-top:14px">Astuce : l’appareil photo et les notifications ne marchent que sur un vrai téléphone.</p>
+  </div>
+
+  <div class="phone" id="phone">
+    <div class="island"></div>
+    <iframe id="app" src="http://localhost:8081" title="FermentLab"></iframe>
+    <div class="error" id="error">
+      <strong>Le serveur de l’appli n’est pas lancé</strong>
+      <span>Dans le terminal de PyCharm, tape :</span>
+      <code>npx expo start</code>
+      <span>puis clique sur « Recharger l’appli ».</span>
+    </div>
+  </div>
+
+<script>
+  var app = document.getElementById('app');
+  var err = document.getElementById('error');
+  var phone = document.getElementById('phone');
+  function check() {
+    fetch('http://localhost:8081/status', { mode: 'no-cors' })
+      .then(function () { err.style.display = 'none'; })
+      .catch(function () { err.style.display = 'flex'; });
+  }
+  document.getElementById('reload').onclick = function () { app.src = app.src; check(); };
+  var small = false;
+  document.getElementById('size').onclick = function () {
+    small = !small;
+    phone.style.width = small ? '375px' : '414px';
+    phone.style.aspectRatio = small ? '375 / 740' : '414 / 896';
+    this.textContent = small ? '📱 Grand écran' : '📱 Petit écran';
+  };
+  check();
+</script>
+</body>
+</html>

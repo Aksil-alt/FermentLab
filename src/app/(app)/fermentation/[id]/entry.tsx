@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, Switch, Text, View } from 'react-native';
+import { Pressable, Switch, Text, View } from 'react-native';
 
 import { AnalysisCard } from '@/components/fermentation/AnalysisCard';
 import { Button } from '@/components/ui/Button';
@@ -14,6 +14,7 @@ import { pickImage, type PickSource } from '@/lib/storage';
 import { useIsPremium } from '@/stores/auth-store';
 import { useFermentationStore } from '@/stores/fermentation-store';
 import type { PhotoAnalysis } from '@/types';
+import { showAlert } from '@/lib/alert';
 
 function parseDecimal(value: string) {
   const n = Number(value.replace(',', '.'));
@@ -47,9 +48,9 @@ export default function NewEntry() {
   async function save() {
     const t = parseDecimal(temperature);
     const p = parseDecimal(ph);
-    if (p !== null && (p < 0 || p > 14)) return Alert.alert('pH invalide', 'Le pH doit être compris entre 0 et 14.');
+    if (p !== null && (p < 0 || p > 14)) return showAlert('pH invalide', 'Le pH doit être compris entre 0 et 14.');
     if (!photo && t === null && p === null && !observation.trim()) {
-      return Alert.alert('Entrée vide', 'Ajoutez une photo, une mesure ou une observation.');
+      return showAlert('Entrée vide', 'Ajoutez une photo, une mesure ou une observation.');
     }
 
     setSaving(true);
@@ -73,18 +74,18 @@ export default function NewEntry() {
           return;
         } catch (e) {
           if (e instanceof QuotaReachedError) {
-            Alert.alert('Quota atteint', e.message, [
+            showAlert('Quota atteint', e.message, [
               { text: 'Plus tard', style: 'cancel', onPress: () => router.back() },
               { text: 'Voir Premium', onPress: () => router.replace('/premium') },
             ]);
             return;
           }
-          Alert.alert('Analyse IA', `${(e as Error).message} Votre entrée a bien été enregistrée.`);
+          showAlert('Analyse IA', `${(e as Error).message} Votre entrée a bien été enregistrée.`);
         }
       }
       router.back();
     } catch (e) {
-      Alert.alert('Oups', (e as Error).message);
+      showAlert('Oups', (e as Error).message);
     } finally {
       setSaving(false);
     }

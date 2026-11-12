@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Pressable, ScrollView, Switch, Text, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
@@ -15,6 +15,7 @@ import { CATEGORIES, CATEGORY_LIST } from '@/lib/ferment-catalog';
 import { pickImage } from '@/lib/storage';
 import { useFermentationStore } from '@/stores/fermentation-store';
 import type { FermentCategory, Ingredient } from '@/types';
+import { showAlert } from '@/lib/alert';
 
 const START_OPTIONS = [
   { label: 'Aujourd’hui', daysAgo: 0 },
@@ -84,7 +85,7 @@ export default function NewFermentation() {
       );
       router.replace(`/fermentation/${f.id}`);
     } catch (e) {
-      Alert.alert('Oups', (e as Error).message);
+      showAlert('Oups', (e as Error).message);
     } finally {
       setSaving(false);
     }

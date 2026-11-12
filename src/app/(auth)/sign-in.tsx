@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { GoogleButton } from '@/components/auth/GoogleButton';
 import { Button } from '@/components/ui/Button';
@@ -8,6 +8,7 @@ import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
 import { authErrorMessage, sendPasswordReset, signInWithEmail } from '@/lib/auth';
 import { isSupabaseConfigured } from '@/lib/supabase';
+import { showAlert } from '@/lib/alert';
 
 export default function SignIn() {
   const [email, setEmail] = useState('');
@@ -27,7 +28,7 @@ export default function SignIn() {
   async function forgot() {
     if (!email) return setError('Saisissez d’abord votre email.');
     const { error } = await sendPasswordReset(email);
-    Alert.alert(
+    showAlert(
       'Mot de passe oublié',
       error ? authErrorMessage(error) ?? '' : 'Si un compte existe, un email de réinitialisation vient d’être envoyé.',
     );

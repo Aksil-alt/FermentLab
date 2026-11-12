@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, FlatList, Text, TextInput, View } from 'react-native';
+import { FlatList, Text, TextInput, View } from 'react-native';
 
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Chip';
@@ -10,6 +10,7 @@ import { formatDate } from '@/lib/dates';
 import { LEVEL_LABELS } from '@/lib/ferment-catalog';
 import { useAuthStore } from '@/stores/auth-store';
 import type { AdminUser } from '@/types';
+import { showAlert } from '@/lib/alert';
 
 export default function AdminUsers() {
   const { colors } = useTheme();
@@ -44,14 +45,14 @@ export default function AdminUsers() {
       await load(search);
       loadProfile();
     } catch (e) {
-      Alert.alert('Erreur', (e as Error).message);
+      showAlert('Erreur', (e as Error).message);
     }
   }
 
   function openActions(u: AdminUser) {
     const isMe = u.id === myId;
     const name = u.display_name ?? u.username ?? u.email;
-    Alert.alert(name, u.email, [
+    showAlert(name, u.email, [
       u.is_premium
         ? { text: 'Retirer Premium', style: 'destructive', onPress: () => run(() => setUserPremium(u.id, false)) }
         : { text: 'Offrir Premium', onPress: () => run(() => setUserPremium(u.id, true)) },
@@ -63,7 +64,7 @@ export default function AdminUsers() {
               : {
                   text: 'Nommer admin',
                   onPress: () =>
-                    Alert.alert('Nommer admin ?', `${name} pourra gérer les recettes et les utilisateurs.`, [
+                    showAlert('Nommer admin ?', `${name} pourra gérer les recettes et les utilisateurs.`, [
                       { text: 'Annuler', style: 'cancel' },
                       { text: 'Confirmer', onPress: () => run(() => setUserRole(u.id, 'admin')) },
                     ]),

@@ -1,6 +1,6 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Platform, Switch, Text, View } from 'react-native';
+import { Platform, Switch, Text, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
@@ -22,6 +22,7 @@ import {
   troubleshootingToText,
 } from '@/lib/recipe-text';
 import type { Difficulty, FermentCategory, RecipeFamily } from '@/types';
+import { showAlert } from '@/lib/alert';
 
 /** Formulaire sous forme de chaînes pour une saisie libre, converti à l'enregistrement. */
 interface Form {
@@ -160,7 +161,7 @@ export default function AdminRecipeEditor() {
           troubleshooting: textToTroubleshooting(form.troubleshooting),
         },
       );
-      Alert.alert('Enregistré', 'La recette est à jour dans l’application.');
+      showAlert('Enregistré', 'La recette est à jour dans l’application.');
       if (isNew) router.replace(`/admin/recipe/${newId}`);
     } catch (e) {
       setError((e as Error).message);
@@ -170,7 +171,7 @@ export default function AdminRecipeEditor() {
   }
 
   function confirmDelete() {
-    Alert.alert('Supprimer la recette ?', 'Elle disparaîtra de l’application. Les fermentations lancées depuis cette recette sont conservées.', [
+    showAlert('Supprimer la recette ?', 'Elle disparaîtra de l’application. Les fermentations lancées depuis cette recette sont conservées.', [
       { text: 'Annuler', style: 'cancel' },
       {
         text: 'Supprimer',
@@ -180,7 +181,7 @@ export default function AdminRecipeEditor() {
             await deleteRecipe(id);
             router.back();
           } catch (e) {
-            Alert.alert('Erreur', (e as Error).message);
+            showAlert('Erreur', (e as Error).message);
           }
         },
       },

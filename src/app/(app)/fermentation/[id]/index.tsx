@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
-import { ActionSheetIOS, Alert, Platform, Pressable, Text, View } from 'react-native';
+import { ActionSheetIOS, Platform, Pressable, Text, View } from 'react-native';
 
 import { Timeline } from '@/components/fermentation/Timeline';
 import { Button } from '@/components/ui/Button';
@@ -15,6 +15,7 @@ import { daysBetween, formatDate, progress } from '@/lib/dates';
 import { CATEGORIES, STATUS_LABELS } from '@/lib/ferment-catalog';
 import { useFermentationStore } from '@/stores/fermentation-store';
 import type { FermentationStatus } from '@/types';
+import { showAlert } from '@/lib/alert';
 
 export default function FermentationDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -48,14 +49,14 @@ export default function FermentationDetail() {
       { label: '❌ Ratée', status: 'ratee' },
       { label: '⏸ Abandonnée', status: 'abandonnee' },
     ];
-    Alert.alert('Terminer la fermentation', 'Comment s’est-elle passée ?', [
+    showAlert('Terminer la fermentation', 'Comment s’est-elle passée ?', [
       ...options.map((o) => ({ text: o.label, onPress: () => setStatus(fermentation!.id, o.status) })),
       { text: 'Annuler', style: 'cancel' as const },
     ]);
   }
 
   function confirmDelete() {
-    Alert.alert('Supprimer ?', 'Le journal et les photos associées seront perdus.', [
+    showAlert('Supprimer ?', 'Le journal et les photos associées seront perdus.', [
       { text: 'Annuler', style: 'cancel' },
       {
         text: 'Supprimer',
@@ -77,7 +78,7 @@ export default function FermentationDetail() {
     if (Platform.OS === 'ios') {
       ActionSheetIOS.showActionSheetWithOptions({ options: actions, destructiveButtonIndex: 1, cancelButtonIndex: 2 }, handle);
     } else {
-      Alert.alert(fermentation!.title, undefined, [
+      showAlert(fermentation!.title, undefined, [
         { text: actions[0], onPress: () => handle(0) },
         { text: actions[1], style: 'destructive', onPress: () => handle(1) },
         { text: 'Annuler', style: 'cancel' },

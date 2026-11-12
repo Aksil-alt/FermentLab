@@ -46,9 +46,6 @@
         }
       ]
     ],
-    "scheme": "fermentlab",
-    "experiments": {
-      "typedRoutes": true
-    }
+    "scheme": "fermentlab"
   }
 }

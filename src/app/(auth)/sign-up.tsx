@@ -1,12 +1,13 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { GoogleButton } from '@/components/auth/GoogleButton';
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
 import { authErrorMessage, signUpWithEmail } from '@/lib/auth';
+import { showAlert } from '@/lib/alert';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -33,7 +34,7 @@ export default function SignUp() {
     if (error) return setErrors({ password: authErrorMessage(error) });
     if (!data.session) {
       // Confirmation d'email activée (comportement par défaut de Supabase).
-      Alert.alert('Vérifiez vos emails 📬', 'Cliquez sur le lien de confirmation, puis connectez-vous.');
+      showAlert('Vérifiez vos emails 📬', 'Cliquez sur le lien de confirmation, puis connectez-vous.');
       router.replace('/sign-in');
     }
   }

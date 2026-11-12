@@ -1,4 +1,4 @@
-import 'expo-sqlite/localStorage/install';
+import { kvStorage } from './kv-storage';
 import { createClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 
@@ -19,7 +19,7 @@ export const supabase = createClient(
   supabaseKey ?? 'placeholder',
   {
     auth: {
-      storage: localStorage,
+      storage: kvStorage,
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: false,

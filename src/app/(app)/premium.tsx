@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
@@ -14,6 +14,7 @@ import {
   restorePurchases,
 } from '@/lib/purchases';
 import { useAuthStore, useIsPremium } from '@/stores/auth-store';
+import { showAlert } from '@/lib/alert';
 
 type Pkg = Awaited<ReturnType<typeof getPremiumPackages>>[number];
 
@@ -43,11 +44,11 @@ export default function Premium() {
       if (ok) {
         // Le webhook RevenueCat met à jour le profil côté serveur ; on recharge.
         setTimeout(loadProfile, 2000);
-        Alert.alert('Bienvenue dans Premium 🎉', 'Merci pour votre soutien !');
+        showAlert('Bienvenue dans Premium 🎉', 'Merci pour votre soutien !');
         router.back();
       }
     } catch {
-      Alert.alert('Paiement', 'L’achat n’a pas pu aboutir.');
+      showAlert('Paiement', 'L’achat n’a pas pu aboutir.');
     } finally {
       setBusy(false);
     }
@@ -58,7 +59,7 @@ export default function Premium() {
     const ok = await restorePurchases().catch(() => false);
     setBusy(false);
     if (ok) setTimeout(loadProfile, 2000);
-    Alert.alert('Restauration', ok ? 'Votre abonnement a été restauré.' : 'Aucun abonnement trouvé.');
+    showAlert('Restauration', ok ? 'Votre abonnement a été restauré.' : 'Aucun abonnement trouvé.');
   }
 
   return (

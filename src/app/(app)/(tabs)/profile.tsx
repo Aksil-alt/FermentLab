@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import type { ComponentProps } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -15,6 +15,7 @@ import { BUCKETS, publicUrl } from '@/lib/supabase';
 import { useAuthStore, useIsAdmin, useIsPremium } from '@/stores/auth-store';
 import { useFermentationStore } from '@/stores/fermentation-store';
 import { type ThemePreference, useSettingsStore } from '@/stores/settings-store';
+import { showAlert } from '@/lib/alert';
 
 const THEMES: { key: ThemePreference; label: string; emoji: string }[] = [
   { key: 'system', label: 'Auto', emoji: '📱' },
@@ -109,7 +110,7 @@ export default function Profile() {
         variant="danger"
         icon="log-out-outline"
         onPress={() =>
-          Alert.alert('Se déconnecter ?', undefined, [
+          showAlert('Se déconnecter ?', undefined, [
             { text: 'Annuler', style: 'cancel' },
             {
               text: 'Se déconnecter',

@@ -1,9 +1,10 @@
 import Constants from 'expo-constants';
 import { useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { authErrorMessage, signInWithGoogle } from '@/lib/auth';
+import { showAlert } from '@/lib/alert';
 
 /**
  * Expo Go ne peut pas recevoir le retour de Google (schéma fermentlab:// absent),
@@ -32,7 +33,7 @@ export function GoogleButton() {
           setLoading(true);
           const { error } = await signInWithGoogle();
           setLoading(false);
-          if (error) Alert.alert('Connexion Google', authErrorMessage(error) ?? error.message);
+          if (error) showAlert('Connexion Google', authErrorMessage(error) ?? error.message);
         }}
       />
     </>

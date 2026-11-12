@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
@@ -12,6 +12,7 @@ import { pickImage, uploadImage } from '@/lib/storage';
 import { BUCKETS, publicUrl } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/auth-store';
 import type { FermentCategory, UserLevel } from '@/types';
+import { showAlert } from '@/lib/alert';
 
 export default function EditProfile() {
   const profile = useAuthStore((s) => s.profile);
@@ -37,7 +38,7 @@ export default function EditProfile() {
       const path = await uploadImage({ uri: asset.uri, mimeType: asset.mimeType, userId, folder: 'avatar', bucket: BUCKETS.avatars });
       setAvatarPath(path);
     } catch {
-      Alert.alert('Oups', 'Impossible d’envoyer la photo.');
+      showAlert('Oups', 'Impossible d’envoyer la photo.');
     } finally {
       setUploading(false);
     }
