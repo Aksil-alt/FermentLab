@@ -1,7 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, Text, View } from 'react-native';
 
-import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Chip';
 import { useTheme } from '@/hooks/use-theme';
 import { CATEGORIES, DIFFICULTY_LABELS, formatDurationRange } from '@/lib/ferment-catalog';
@@ -15,13 +14,26 @@ interface RecipeCardProps {
   onToggleFavorite: () => void;
 }
 
+/**
+ * Carte de recette. La zone principale et le cœur sont deux boutons côte à côte
+ * (et non imbriqués) : un bouton dans un bouton est interdit sur le web.
+ */
 export function RecipeCard({ recipe, favorite, locked, onPress, onToggleFavorite }: RecipeCardProps) {
   const { colors } = useTheme();
   const cat = CATEGORIES[recipe.category];
 
   return (
-    <Card onPress={onPress} className={`mb-3 ${locked ? 'border-clay-300 dark:border-clay-600' : ''}`}>
-      <View className="flex-row items-start gap-4">
+    <View
+      className={`mb-3 flex-row items-start rounded-3xl border bg-white dark:bg-bark-800 ${
+        locked ? 'border-clay-300 dark:border-clay-600' : 'border-linen-300 dark:border-bark-700'
+      }`}
+    >
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={locked ? `${recipe.title}, recette Premium verrouillée` : recipe.title}
+        onPress={onPress}
+        className="flex-1 flex-row items-start gap-4 rounded-3xl p-4 active:opacity-80"
+      >
         <View className="h-14 w-14 items-center justify-center rounded-2xl bg-linen-200 dark:bg-bark-700">
           <Text className={`text-2xl ${locked ? 'opacity-50' : ''}`}>{cat.emoji}</Text>
           {locked ? (
@@ -45,16 +57,17 @@ export function RecipeCard({ recipe, favorite, locked, onPress, onToggleFavorite
             {recipe.author_id ? <Badge label="Communauté" tone="success" /> : null}
           </View>
         </View>
+      </Pressable>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
-          hitSlop={12}
-          onPress={onToggleFavorite}
-        >
-          <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={22} color={favorite ? colors.accent : colors.muted} />
-        </Pressable>
-      </View>
-    </Card>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+        hitSlop={8}
+        onPress={onToggleFavorite}
+        className="p-4 pl-1 active:opacity-60"
+      >
+        <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={22} color={favorite ? colors.accent : colors.muted} />
+      </Pressable>
+    </View>
   );
 }
