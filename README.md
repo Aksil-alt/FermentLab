@@ -72,7 +72,16 @@ Quota : 3 analyses gratuites par mois, illimitées en Premium (fonction SQL `ai_
 Supabase > Authentication > Providers > Google (identifiants OAuth Google Cloud), puis ajoutez
 `fermentlab://auth/callback` dans **Authentication > URL Configuration > Redirect URLs**.
 
-### Premium (RevenueCat)
+### Premium (Stripe, actuel)
+Abonnement mensuel / annuel payé sur Stripe Checkout, activé par webhook.
+- Fonctions : `create-checkout`, `customer-portal`, `checkout-return` (redirection vers l'appli), `stripe-webhook`.
+- Secrets Supabase : `STRIPE_SECRET_KEY`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`, `STRIPE_WEBHOOK_SECRET`.
+- Webhook Stripe → `https://<ref>.supabase.co/functions/v1/stripe-webhook`, événements `checkout.session.completed`
+  et `customer.subscription.created|updated|deleted`.
+- Table `subscriptions` : état de l'abonnement ; `profiles.is_premium` / `premium_expires_at` mis à jour par le webhook.
+- Les prix affichés sont dans `src/content/premium.ts` (`PREMIUM_PLANS`).
+
+### Premium (RevenueCat, pour la publication sur les stores)
 1. Créez le projet RevenueCat, un *entitlement* `premium` et une *offering* par défaut.
 2. Renseignez `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
 3. Webhook :
