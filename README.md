@@ -109,3 +109,10 @@ Le statut Premium n'est modifiable que par le serveur (trigger `protect_premium_
 npm run typecheck   # vérification TypeScript
 npx expo-doctor     # diagnostic des dépendances
 ```
+
+## Site vitrine (`site/`)
+Page de présentation statique (HTML/CSS, aucune compilation) : `site/index.html` + `site/confidentialite.html`.
+- Le formulaire « Rejoindre la bêta » enregistre les emails dans la table `waitlist` (inscription publique, lecture réservée aux admins).
+- Remplacez `CONTACT_EMAIL` dans `site/confidentialite.html` par votre adresse de contact.
+- **Mise en ligne gratuite (Vercel)** : New Project → importer le dépôt GitHub → *Root Directory* = `site` → Framework *Other* → Deploy.
+- L'URL de `confidentialite.html` sert de politique de confidentialité et de page de suppression de compte pour le Play Store.

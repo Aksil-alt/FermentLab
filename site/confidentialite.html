@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Confidentialité · FermentLab</title>
+  <meta name="description" content="Politique de confidentialité de l'application FermentLab et suppression de compte." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫙</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #FAF6EE; --ink: #2B2219; --soft: #5E5043; --line: #E4D9C6; --moss: #3F6B3A; --card: #fff; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #1B1712; --ink: #F4EEE3; --soft: #CFC3B2; --line: #3B3228; --moss: #8FBF84; --card: #2A231C; }
+    }
+    :root[data-theme="dark"] { --bg: #1B1712; --ink: #F4EEE3; --soft: #CFC3B2; --line: #3B3228; --moss: #8FBF84; --card: #2A231C; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 Inter, system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 80px; }
+    a { color: var(--moss); }
+    .back { text-decoration: none; font-weight: 600; }
+    h1, h2 { font-family: Fraunces, Georgia, serif; line-height: 1.2; }
+    h1 { font-size: clamp(32px, 6vw, 44px); margin: 28px 0 6px; }
+    h2 { font-size: 24px; margin: 40px 0 8px; }
+    p, li { color: var(--soft); }
+    .updated { color: var(--soft); font-size: 14px; }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 24px; margin-top: 16px; }
+    .box li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="index.html">← Retour à FermentLab</a>
+    <h1>Politique de confidentialité</h1>
+    <p class="updated">Dernière mise à jour : 12 novembre 2026</p>
+
+    <p>FermentLab est une application de suivi de fermentations maison. Cette page explique quelles données nous collectons, pourquoi, et comment les supprimer.</p>
+
+    <h2>Données collectées</h2>
+    <ul>
+      <li><strong>Compte</strong> : adresse email, nom d’affichage et photo de profil (facultative).</li>
+      <li><strong>Vos fermentations</strong> : recettes suivies, notes du journal, températures, photos que vous ajoutez.</li>
+      <li><strong>Analyses IA</strong> : les photos que vous choisissez d’analyser et le résultat de l’analyse.</li>
+      <li><strong>Notifications</strong> : un identifiant technique de l’appareil pour vous envoyer les rappels.</li>
+      <li><strong>Abonnement</strong> : le statut Premium. Les paiements sont traités par Google Play ; nous ne voyons jamais vos coordonnées bancaires.</li>
+      <li><strong>Liste d’attente</strong> : l’adresse email laissée sur ce site, uniquement pour vous prévenir de la bêta et de la sortie.</li>
+    </ul>
+
+    <h2>Utilisation</h2>
+    <p>Ces données servent uniquement à faire fonctionner l’application : sauvegarder vos fermentations, envoyer vos rappels, analyser vos photos à votre demande et gérer Premium. Nous ne vendons aucune donnée et n’affichons pas de publicité.</p>
+
+    <h2>Prestataires</h2>
+    <ul>
+      <li><strong>Supabase</strong> : hébergement de la base de données, des comptes et des photos.</li>
+      <li><strong>OpenAI</strong> : analyse des photos que vous soumettez (non utilisées pour entraîner leurs modèles via l’API).</li>
+      <li><strong>Google Play / RevenueCat</strong> : gestion des abonnements.</li>
+      <li><strong>Expo</strong> : envoi des notifications.</li>
+    </ul>
+
+    <h2>Visibilité</h2>
+    <p>Vos fermentations et photos sont privées par défaut. Elles ne deviennent visibles par d’autres que si vous choisissez de les publier.</p>
+
+    <h2 id="suppression">Supprimer votre compte et vos données</h2>
+    <div class="box">
+      <p>Vous pouvez demander la suppression de votre compte FermentLab et de toutes les données associées (profil, fermentations, journal, photos, analyses) :</p>
+      <ul>
+        <li>dans l’application : <strong>Profil → Supprimer mon compte</strong> ;</li>
+        <li>ou par email à <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>, depuis l’adresse de votre compte.</li>
+      </ul>
+      <p>La suppression est définitive et effectuée sous 30 jours au plus tard. Les informations de facturation conservées par Google Play restent soumises à leurs obligations légales.</p>
+    </div>
+
+    <h2>Vos droits</h2>
+    <p>Conformément au RGPD, vous pouvez accéder à vos données, les corriger, les exporter ou les supprimer. Écrivez-nous à <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>. Vous pouvez aussi saisir la CNIL.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FermentLab · Vos fermentations maison, maîtrisées</title>
+  <meta name="description" content="FermentLab suit vos kombuchas, kéfirs, kimchis et levains jour après jour : journal photo, analyse IA, rappels au bon moment et recettes fiables. Gratuit sur Android." />
+  <meta name="theme-color" content="#3F6B3A" />
+  <meta property="og:title" content="FermentLab · Vos fermentations maison, maîtrisées" />
+  <meta property="og:description" content="Journal de bord, analyse photo par IA, rappels intelligents et recettes testées pour kombucha, kéfir, kimchi, levain…" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫙</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --bg-alt: #F2EBDD;
+      --surface: #FFFFFF;
+      --ink: #2B2219;
+      --ink-soft: #5E5043;
+      --ink-faint: #8A7A69;
+      --line: #E4D9C6;
+      --moss: #3F6B3A;
+      --moss-strong: #2F5229;
+      --moss-soft: #E3EDDC;
+      --clay: #C0773F;
+      --clay-soft: #F7E6D6;
+      --gold-soft: #FBF3E1;
+      --gold-ink: #7A5A12;
+      --shadow: 0 20px 50px -20px rgba(60, 40, 20, .28);
+      --phone-bg: #FAF6EE;
+      --phone-card: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #1B1712;
+        --bg-alt: #221D17;
+        --surface: #2A231C;
+        --ink: #F4EEE3;
+        --ink-soft: #CFC3B2;
+        --ink-faint: #9E9080;
+        --line: #3B3228;
+        --moss: #8FBF84;
+        --moss-strong: #A9D39E;
+        --moss-soft: #263522;
+        --clay: #E0A06C;
+        --clay-soft: #3A2A1D;
+        --gold-soft: #3A2F14;
+        --gold-ink: #F3D99A;
+        --shadow: 0 20px 50px -20px rgba(0, 0, 0, .6);
+        --phone-bg: #1F1A15;
+        --phone-card: #2C251E;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #1B1712; --bg-alt: #221D17; --surface: #2A231C; --ink: #F4EEE3; --ink-soft: #CFC3B2;
+      --ink-faint: #9E9080; --line: #3B3228; --moss: #8FBF84; --moss-strong: #A9D39E; --moss-soft: #263522;
+      --clay: #E0A06C; --clay-soft: #3A2A1D; --gold-soft: #3A2F14; --gold-ink: #F3D99A;
+      --shadow: 0 20px 50px -20px rgba(0, 0, 0, .6); --phone-bg: #1F1A15; --phone-card: #2C251E;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: Fraunces, Georgia, serif; line-height: 1.12; margin: 0; letter-spacing: -.01em; }
+    p { margin: 0; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 720px) { .wrap { padding: 0 32px; } }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--clay); }
+    .section { padding: 88px 0; }
+    .section-head { max-width: 640px; margin-bottom: 48px; }
+    .section-head h2 { font-size: clamp(30px, 4.2vw, 44px); margin-top: 10px; }
+    .section-head p { margin-top: 14px; color: var(--ink-soft); font-size: 18px; }
+    .center { text-align: center; margin-left: auto; margin-right: auto; }
+
+    /* Boutons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; font-weight: 600; text-decoration: none; padding: 14px 22px; border: 0; cursor: pointer; font-size: 16px; font-family: inherit; transition: transform .15s ease, background .15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--moss); color: var(--bg); }
+    .btn-primary:hover { background: var(--moss-strong); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+    .play {
+      display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px 10px 16px; border-radius: 14px;
+      background: #111; color: #fff; text-decoration: none; border: 1px solid #333; position: relative;
+    }
+    .play small { display: block; font-size: 11px; opacity: .75; line-height: 1.1; }
+    .play strong { display: block; font-size: 18px; line-height: 1.15; font-weight: 600; }
+    .play .soon { position: absolute; top: -10px; right: -10px; background: var(--clay); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+
+    /* Nav */
+    nav.top { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid transparent; transition: border-color .2s; }
+    nav.top.scrolled { border-color: var(--line); }
+    nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: Fraunces, serif; font-weight: 700; font-size: 22px; text-decoration: none; }
+    .logo span.jar { font-size: 26px; }
+    .nav-links { display: none; gap: 28px; font-weight: 500; color: var(--ink-soft); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    @media (min-width: 880px) { .nav-links { display: flex; } }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 17px; }
+    nav .btn { padding: 10px 18px; font-size: 15px; }
+
+    /* Hero */
+    .hero { position: relative; padding: 56px 0 88px; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -20% -10% auto auto; width: 720px; height: 720px; border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--moss) 22%, transparent), transparent 65%); pointer-events: none;
+    }
+    .hero .wrap { display: grid; gap: 56px; align-items: center; position: relative; }
+    @media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.05fr .95fr; } .hero { padding-top: 72px; } }
+    .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--moss-soft); color: var(--moss-strong); padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+    .hero h1 { font-size: clamp(40px, 6.4vw, 68px); margin-top: 20px; }
+    .hero h1 em { font-style: italic; color: var(--moss); }
+    .hero .lead { margin-top: 20px; font-size: 19px; color: var(--ink-soft); max-width: 540px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; align-items: center; }
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; color: var(--ink-soft); font-size: 15px; }
+    .hero-proof span::before { content: "✓"; color: var(--moss); font-weight: 700; margin-right: 7px; }
+
+    /* Téléphones */
+    .phones { position: relative; height: 600px; display: flex; justify-content: center; }
+    .phone {
+      position: absolute; width: 270px; height: 560px; border-radius: 42px; padding: 11px;
+      background: #1A1612; box-shadow: var(--shadow), inset 0 0 0 2px #3A322A;
+    }
+    .phone .screen { width: 100%; height: 100%; border-radius: 32px; background: var(--phone-bg); overflow: hidden; position: relative; font-size: 12px; color: var(--ink); }
+    .phone .notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 84px; height: 22px; background: #1A1612; border-radius: 999px; z-index: 2; }
+    .phone.front { z-index: 2; left: 50%; transform: translateX(-62%) rotate(-3deg); top: 10px; }
+    .phone.back { left: 50%; transform: translateX(-8%) rotate(5deg); top: 40px; opacity: .97; }
+    @media (max-width: 560px) {
+      .phones { height: 520px; }
+      .phone { width: 236px; height: 490px; }
+      .phone.front { transform: translateX(-70%) rotate(-3deg); }
+      .phone.back { transform: translateX(-18%) rotate(5deg); }
+    }
+    .scr { padding: 40px 14px 14px; display: flex; flex-direction: column; gap: 10px; height: 100%; }
+    .scr .hello { font-family: Fraunces, serif; font-size: 20px; font-weight: 700; }
+    .scr .muted { color: var(--ink-faint); font-size: 11px; }
+    .mini-card { background: var(--phone-card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; }
+    .mini-row { display: flex; align-items: center; gap: 10px; }
+    .emoji-tile { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 18px; background: var(--moss-soft); flex: none; }
+    .mini-title { font-weight: 600; font-size: 12.5px; }
+    .bar { height: 6px; background: var(--bg-alt); border-radius: 999px; margin-top: 8px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--moss); border-radius: 999px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stats .mini-card { padding: 8px; text-align: center; }
+    .stats b { display: block; font-size: 16px; font-family: Fraunces, serif; }
+    .tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--moss-soft); color: var(--moss-strong); }
+    .tag.clay { background: var(--clay-soft); color: var(--clay); }
+    .reminder { background: var(--gold-soft); color: var(--gold-ink); border-radius: 14px; padding: 9px 11px; font-size: 11.5px; font-weight: 500; }
+    .tabbar { margin-top: auto; display: flex; justify-content: space-around; padding: 8px 0 2px; border-top: 1px solid var(--line); font-size: 16px; opacity: .8; }
+    .photo { height: 170px; border-radius: 16px; background:
+      radial-gradient(ellipse 60% 25% at 50% 30%, #E9D9B4 0 60%, transparent 62%),
+      linear-gradient(180deg, #C98A3A 0%, #A9682A 100%); position: relative; overflow: hidden; }
+    .photo::after { content: ""; position: absolute; inset: 22% 18% 8%; border-radius: 12px 12px 20px 20px; border: 2px solid rgba(255,255,255,.35); }
+    .scan { position: absolute; left: 0; right: 0; height: 2px; background: #9BE38A; box-shadow: 0 0 12px #9BE38A; animation: scan 2.6s ease-in-out infinite; }
+    @keyframes scan { 0%, 100% { top: 12%; } 50% { top: 86%; } }
+    .verdict { display: flex; gap: 8px; align-items: flex-start; }
+    .verdict .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--moss); color: var(--bg); display: grid; place-items: center; font-size: 12px; flex: none; }
+
+    /* Bande d'arguments */
+    .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-alt); }
+    .strip .wrap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding-top: 28px; padding-bottom: 28px; }
+    @media (min-width: 800px) { .strip .wrap { grid-template-columns: repeat(4, 1fr); } }
+    .strip b { display: block; font-family: Fraunces, serif; font-size: 30px; color: var(--moss); }
+    .strip span { color: var(--ink-soft); font-size: 15px; }
+
+    /* Fonctionnalités */
+    .features { display: grid; gap: 18px; }
+    @media (min-width: 720px) { .features { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1020px) { .features { grid-template-columns: repeat(3, 1fr); } }
+    .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 28px; transition: transform .2s ease, box-shadow .2s ease; }
+    .feature:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .feature .ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: var(--moss-soft); }
+    .feature:nth-child(3n+2) .ico { background: var(--clay-soft); }
+    .feature:nth-child(3n) .ico { background: var(--gold-soft); }
+    .feature h3 { font-size: 22px; margin-top: 18px; }
+    .feature p { margin-top: 10px; color: var(--ink-soft); }
+    .feature .soon-tag { display: inline-block; margin-left: 6px; vertical-align: middle; font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; color: var(--clay); background: var(--clay-soft); padding: 2px 8px; border-radius: 999px; }
+
+    /* IA */
+    .ai { background: var(--bg-alt); }
+    .ai .wrap { display: grid; gap: 48px; align-items: center; }
+    @media (min-width: 900px) { .ai .wrap { grid-template-columns: 1fr 1fr; } }
+    .ai-card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 22px; box-shadow: var(--shadow); max-width: 460px; }
+    .ai-card .photo { height: 220px; }
+    .ai-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+    .ai-list li { display: flex; gap: 10px; font-size: 15px; color: var(--ink-soft); }
+    .ai-list li b { color: var(--ink); }
+    .checks { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+    .checks li { display: flex; gap: 14px; align-items: flex-start; }
+    .checks li .n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--moss); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+    .checks li p { color: var(--ink-soft); }
+    .checks li b { color: var(--ink); display: block; }
+    .note { margin-top: 24px; font-size: 14px; color: var(--ink-faint); }
+
+    /* Recettes */
+    .recipes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .recipe { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; position: relative; }
+    .recipe .cover { height: 110px; display: grid; place-items: center; font-size: 48px; }
+    .recipe .body { padding: 14px 16px 18px; }
+    .recipe h3 { font-size: 18px; }
+    .recipe .meta { margin-top: 6px; font-size: 14px; color: var(--ink-faint); }
+    .recipe .lock { position: absolute; top: 12px; right: 12px; background: rgba(20,15,10,.72); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .recipe.locked .cover { filter: saturate(.7); }
+
+    /* Étapes */
+    .steps { display: grid; gap: 18px; counter-reset: step; }
+    @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+    .step { padding: 28px; border-radius: 24px; border: 1.5px dashed var(--line); }
+    .step::before { counter-increment: step; content: counter(step); font-family: Fraunces, serif; font-size: 44px; font-weight: 700; color: var(--clay); line-height: 1; }
+    .step h3 { font-size: 21px; margin-top: 14px; }
+    .step p { margin-top: 8px; color: var(--ink-soft); }
+
+    /* Tarifs */
+    .pricing { display: grid; gap: 20px; max-width: 860px; margin: 0 auto; }
+    @media (min-width: 780px) { .pricing { grid-template-columns: 1fr 1fr; } }
+    .plan { background: var(--surface); border: 1.5px solid var(--line); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; }
+    .plan.featured { border-color: var(--moss); box-shadow: var(--shadow); position: relative; }
+    .plan.featured .badge { position: absolute; top: -13px; left: 32px; background: var(--moss); color: var(--bg); font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+    .plan h3 { font-size: 26px; }
+    .price { margin-top: 14px; font-family: Fraunces, serif; font-size: 44px; font-weight: 700; }
+    .price small { font-family: Inter, sans-serif; font-size: 16px; font-weight: 500; color: var(--ink-faint); }
+    .plan .alt { color: var(--ink-soft); font-size: 15px; margin-top: 2px; }
+    .plan ul { list-style: none; padding: 0; margin: 24px 0 28px; display: grid; gap: 11px; }
+    .plan li { display: flex; gap: 10px; }
+    .plan li::before { content: "✓"; color: var(--moss); font-weight: 700; }
+    .plan .btn { margin-top: auto; }
+
+    /* FAQ */
+    .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+    details { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--moss); transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { margin-top: 12px; color: var(--ink-soft); }
+
+    /* CTA final */
+    .cta { padding: 0 0 96px; }
+    .cta-box {
+      border-radius: 36px; padding: 56px 24px; text-align: center; color: #FAF6EE; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 15% 20%, #5C8F54 0, transparent 45%), radial-gradient(circle at 90% 90%, #8A5A2E 0, transparent 50%), #2F4F2A;
+    }
+    .cta-box h2 { font-size: clamp(30px, 4.6vw, 48px); }
+    .cta-box p { margin: 14px auto 0; max-width: 560px; font-size: 18px; opacity: .88; }
+    form.signup { margin: 30px auto 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 520px; }
+    form.signup input[type=email] { flex: 1 1 260px; min-width: 0; padding: 15px 20px; border-radius: 999px; border: 0; font: inherit; font-size: 16px; background: #FAF6EE; color: #2B2219; }
+    form.signup input:focus { outline: 3px solid #A9D39E; }
+    form.signup button { background: #E0A06C; color: #2B2219; }
+    form.signup button:hover { background: #EBB385; }
+    form.signup button[disabled] { opacity: .7; cursor: wait; }
+    .form-msg { margin-top: 16px; min-height: 24px; font-weight: 600; }
+    .cta-small { margin-top: 10px; font-size: 13px; opacity: .7; }
+    .hp { position: absolute; left: -9999px; }
+
+    footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--ink-faint); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+    footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    /* Apparition au défilement */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .scan { animation: none; top: 50%; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top" id="nav">
+    <div class="wrap">
+      <a class="logo" href="#"><span class="jar">🫙</span> FermentLab</a>
+      <div class="nav-links">
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#ia">Analyse IA</a>
+        <a href="#recettes">Recettes</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme" aria-label="Changer de thème" title="Changer de thème">◐</button>
+        <a class="btn btn-primary" href="#telecharger">Télécharger</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill">🌱 Bêta ouverte sur Android</span>
+        <h1>Vos fermentations maison, <em>enfin maîtrisées.</em></h1>
+        <p class="lead">
+          Kombucha, kéfir, kimchi, levain, miso… FermentLab suit chaque bocal jour après jour,
+          vous rappelle quoi faire au bon moment et vérifie vos photos avec l’IA.
+          Fini les fermentations oubliées au fond du placard.
+        </p>
+        <div class="hero-cta">
+          <a class="play" href="#telecharger" aria-label="Bientôt sur Google Play">
+            <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path fill="#34A853" d="M1 1.3 14.6 14 1 26.7c-.4-.3-.6-.8-.6-1.4V2.7c0-.6.2-1.1.6-1.4Z"/><path fill="#FBBC04" d="m19.1 9.6-4.5 4.4 4.5 4.4 5-2.8c1.4-.8 1.4-2.4 0-3.2l-5-2.8Z"/><path fill="#EA4335" d="M14.6 14 1 26.7c.5.4 1.2.4 2 0l16.1-8.3-4.5-4.4Z"/><path fill="#4285F4" d="M14.6 14 19.1 9.6 3 1.3c-.8-.4-1.5-.4-2 0L14.6 14Z"/></svg>
+            <span><small>Bientôt sur</small><strong>Google Play</strong></span>
+            <span class="soon">Bientôt</span>
+          </a>
+          <a class="btn btn-ghost" href="#telecharger">Rejoindre la bêta →</a>
+        </div>
+        <div class="hero-proof">
+          <span>Gratuit pour commencer</span>
+          <span>16 recettes testées</span>
+          <span>100 % en français</span>
+        </div>
+      </div>
+
+      <div class="phones" aria-hidden="true">
+        <!-- Écran 2 : analyse IA -->
+        <div class="phone back">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="scr">
+              <div class="muted">Kombucha classique · Jour 6</div>
+              <div class="hello" style="font-size:17px">Analyse photo</div>
+              <div class="photo"><div class="scan"></div></div>
+              <div class="mini-card">
+                <div class="verdict"><span class="dot">✓</span>
+                  <div><div class="mini-title">Tout semble normal</div>
+                  <div class="muted" style="margin-top:2px">Nouveau SCOBY lisse et blanc crème. Les fils bruns sont des levures, pas de la moisissure.</div></div>
+                </div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-title">Conseil</div>
+                <div class="muted" style="margin-top:2px">Goûtez demain : l’acidité devrait être proche de l’équilibre.</div>
+              </div>
+              <div class="tabbar"><span>🏠</span><span>📖</span><span>📓</span><span>👤</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Écran 1 : accueil -->
+        <div class="phone front">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="scr">
+              <div class="muted">Jeudi 12 novembre</div>
+              <div class="hello">Bonjour 👋</div>
+              <div class="reminder">⏰ Goûter le kombucha aujourd’hui</div>
+              <div class="stats">
+                <div class="mini-card"><b>3</b><span class="muted">en cours</span></div>
+                <div class="mini-card"><b>12</b><span class="muted">réussies</span></div>
+                <div class="mini-card"><b>92%</b><span class="muted">réussite</span></div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-row"><span class="emoji-tile">🍵</span>
+                  <div style="flex:1"><div class="mini-title">Kombucha classique</div><div class="muted">Jour 6 sur 7–10</div></div>
+                  <span class="tag">Actif</span></div>
+                <div class="bar"><i style="width:68%"></i></div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-row"><span class="emoji-tile" style="background:var(--clay-soft)">🥬</span>
+                  <div style="flex:1"><div class="mini-title">Kimchi doux</div><div class="muted">Jour 3 sur 3–5</div></div>
+                  <span class="tag clay">Bientôt prêt</span></div>
+                <div class="bar"><i style="width:80%;background:var(--clay)"></i></div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-row"><span class="emoji-tile" style="background:var(--gold-soft)">🍞</span>
+                  <div style="flex:1"><div class="mini-title">Levain de seigle</div><div class="muted">Rafraîchi il y a 1 jour</div></div>
+                  <span class="tag">Actif</span></div>
+                <div class="bar"><i style="width:45%"></i></div>
+              </div>
+              <div class="tabbar"><span>🏠</span><span>📖</span><span>📓</span><span>👤</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="strip">
+    <div class="wrap">
+      <div><b>16</b><span>recettes détaillées, de débutant à avancé</span></div>
+      <div><b>7</b><span>recettes complètes offertes</span></div>
+      <div><b>3</b><span>analyses photo IA gratuites par mois</span></div>
+      <div><b>0 €</b><span>pour commencer, sans carte bancaire</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="fonctionnalites">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Fonctionnalités</span>
+        <h2>Tout ce qu’il faut pour ne plus rater un bocal.</h2>
+        <p>Une appli pensée par et pour les fermenteurs, du premier kéfir au miso de six mois.</p>
+      </div>
+      <div class="features">
+        <article class="feature reveal">
+          <div class="ico">📓</div>
+          <h3>Journal de bord</h3>
+          <p>Notez date, température, goût et photos à chaque étape. Votre historique complet, sur une frise claire.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="ico">✨</div>
+          <h3>Analyse photo par IA</h3>
+          <p>Moisissure ou levure ? Prenez une photo : l’IA vous dit ce qu’elle voit et quoi faire ensuite.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="ico">⏰</div>
+          <h3>Rappels au bon moment</h3>
+          <p>Goûter, rafraîchir, mettre en bouteille, dégazer : chaque type de fermentation a ses rappels automatiques.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="ico">📖</div>
+          <h3>Recettes fiables</h3>
+          <p>Proportions sûres, durées réalistes, astuces et guide de dépannage pour chaque recette.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="ico">📊</div>
+          <h3>Statistiques</h3>
+          <p>Taux de réussite, fermentations en cours, durées moyennes : voyez vos progrès bocal après bocal.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="ico">🤝</div>
+          <h3>Communauté <span class="soon-tag">Bientôt</span></h3>
+          <p>Partagez vos réussites, échangez des SCOBY et grains de kéfir avec les fermenteurs près de chez vous.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ai" id="ia">
+    <div class="wrap">
+      <div class="reveal" style="display:flex;justify-content:center">
+        <div class="ai-card">
+          <div class="photo"><div class="scan"></div></div>
+          <ul class="ai-list">
+            <li>🟢 <span><b>Verdict :</b> fermentation saine</span></li>
+            <li>🔍 <span><b>Observé :</b> nouvelle pellicule lisse, bulles fines, fils bruns de levure</span></li>
+            <li>👉 <span><b>À faire :</b> goûter demain, mettre en bouteille si l’acidité vous plaît</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Analyse IA</span>
+        <h2 style="font-size:clamp(30px,4.2vw,44px);margin-top:10px">Un doute sur votre bocal ? Prenez-le en photo.</h2>
+        <ul class="checks">
+          <li><span class="n">1</span><p><b>Photographiez</b>Depuis la fiche de votre fermentation, en un geste.</p></li>
+          <li><span class="n">2</span><p><b>L’IA analyse</b>Couleur, texture, pellicule, bulles : elle repère les signes normaux et les signaux d’alerte.</p></li>
+          <li><span class="n">3</span><p><b>Vous savez quoi faire</b>Continuer, goûter, mettre en bouteille ou jeter. L’analyse est enregistrée dans votre journal.</p></li>
+        </ul>
+        <p class="note">L’IA est une aide, pas une garantie. Au moindre doute sur une moisissure, l’appli vous le rappellera : on jette.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="recettes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Recettes</span>
+        <h2>De votre premier kéfir au miso maison.</h2>
+        <p>Chaque fiche contient les ingrédients, les étapes, les astuces et un guide de dépannage. Sept recettes complètes sont offertes.</p>
+      </div>
+      <div class="recipes">
+        <article class="recipe reveal"><div class="cover" style="background:var(--clay-soft)">🍵</div><div class="body"><h3>Kombucha classique</h3><p class="meta">Débutant · 7 à 10 jours</p></div></article>
+        <article class="recipe reveal"><div class="cover" style="background:var(--moss-soft)">🥛</div><div class="body"><h3>Kéfir de lait</h3><p class="meta">Débutant · 24 à 48 h</p></div></article>
+        <article class="recipe reveal"><div class="cover" style="background:var(--gold-soft)">🥬</div><div class="body"><h3>Kimchi doux</h3><p class="meta">Débutant · 3 à 5 jours</p></div></article>
+        <article class="recipe reveal"><div class="cover" style="background:var(--bg-alt)">🍞</div><div class="body"><h3>Levain de seigle</h3><p class="meta">Débutant · 5 à 7 jours</p></div></article>
+        <article class="recipe locked reveal"><span class="lock">🔒 Premium</span><div class="cover" style="background:var(--clay-soft)">🌶️</div><div class="body"><h3>Kimchi baechu authentique</h3><p class="meta">Intermédiaire</p></div></article>
+        <article class="recipe locked reveal"><span class="lock">🔒 Premium</span><div class="cover" style="background:var(--gold-soft)">🫘</div><div class="body"><h3>Miso blanc rapide</h3><p class="meta">Avancé</p></div></article>
+        <article class="recipe locked reveal"><span class="lock">🔒 Premium</span><div class="cover" style="background:var(--moss-soft)">🧀</div><div class="body"><h3>Fromage de cajou affiné</h3><p class="meta">Avancé</p></div></article>
+        <article class="recipe locked reveal"><span class="lock">🔒 Premium</span><div class="cover" style="background:var(--bg-alt)">🔥</div><div class="body"><h3>Sauce piquante fermentée</h3><p class="meta">Intermédiaire</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Comment ça marche</span>
+        <h2>Prêt en trois minutes.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Choisissez une recette</h3><p>Ou partez de la vôtre. L’appli connaît les durées et les étapes clés de chaque type.</p></div>
+        <div class="step reveal"><h3>Lancez la fermentation</h3><p>Date de départ, quantité, température : les rappels se programment tout seuls.</p></div>
+        <div class="step reveal"><h3>Laissez-vous guider</h3><p>Notifications, journal photo et analyse IA jusqu’à la dégustation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tarifs" style="background:var(--bg-alt)">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Tarifs</span>
+        <h2>Gratuit pour toujours. Premium pour aller plus loin.</h2>
+      </div>
+      <div class="pricing">
+        <div class="plan reveal">
+          <h3>Gratuit</h3>
+          <div class="price">0 € <small>pour toujours</small></div>
+          <p class="alt">Sans carte bancaire</p>
+          <ul>
+            <li>Suivi de vos fermentations</li>
+            <li>Journal de bord avec photos</li>
+            <li>Rappels intelligents</li>
+            <li>7 recettes complètes</li>
+            <li>3 analyses photo IA par mois</li>
+            <li>Guide de sécurité alimentaire</li>
+          </ul>
+          <a class="btn btn-ghost" href="#telecharger">Commencer gratuitement</a>
+        </div>
+        <div class="plan featured reveal">
+          <span class="badge">2 mois offerts</span>
+          <h3>Premium</h3>
+          <div class="price">29,99 € <small>par an</small></div>
+          <p class="alt">soit 2,50 € par mois · ou 3,99 € au mois</p>
+          <ul>
+            <li>Tout le gratuit, plus :</li>
+            <li>Les 16 recettes, dont 9 avancées</li>
+            <li>Analyse photo IA illimitée</li>
+            <li>Guides de dépannage détaillés</li>
+            <li>Statistiques avancées</li>
+            <li>Nouvelles recettes chaque mois</li>
+          </ul>
+          <a class="btn btn-primary" href="#telecharger">Essayer FermentLab</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Vos questions</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>FermentLab est-il vraiment gratuit ?</summary><p>Oui. Le suivi des fermentations, le journal, les rappels, 7 recettes complètes et 3 analyses IA par mois sont gratuits, sans limite de durée. Premium est optionnel et résiliable à tout moment.</p></details>
+        <details><summary>Quand l’appli sera-t-elle sur le Play Store ?</summary><p>Très bientôt : FermentLab est en bêta. Inscrivez-vous ci-dessous pour devenir bêta-testeur et l’installer avant tout le monde, puis être prévenu le jour de la sortie.</p></details>
+        <details><summary>Et sur iPhone ?</summary><p>La version Android arrive en premier. La version iPhone est prévue ensuite : laissez votre email pour être prévenu.</p></details>
+        <details><summary>Je n’ai jamais rien fait fermenter. C’est pour moi ?</summary><p>Oui. Les recettes « débutant » (kéfir, kombucha, kimchi doux, pickles…) sont expliquées pas à pas, avec les erreurs à éviter et un guide de sécurité.</p></details>
+        <details><summary>L’analyse IA peut-elle se tromper ?</summary><p>Oui, comme tout outil. Elle aide à repérer les signes normaux et les signaux d’alerte, mais ne remplace pas votre jugement. En cas de doute sur une moisissure, la règle reste la même : on jette.</p></details>
+        <details><summary>Que deviennent mes données ?</summary><p>Vos fermentations et photos sont privées par défaut et ne sont jamais revendues. Vous pouvez supprimer votre compte et toutes vos données à tout moment. Détails dans la <a href="confidentialite.html">politique de confidentialité</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="telecharger">
+    <div class="wrap">
+      <div class="cta-box reveal">
+        <span style="font-size:52px">🫙</span>
+        <h2 style="margin-top:8px">Rejoignez la bêta FermentLab</h2>
+        <p>Laissez votre email : vous recevrez l’accès à la bêta Android en avant-première, puis un message le jour de la sortie sur Google Play.</p>
+        <form class="signup" id="signup" novalidate>
+          <label class="hp">Ne pas remplir <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+          <input type="email" name="email" placeholder="votre@email.fr" autocomplete="email" required aria-label="Votre adresse email" />
+          <button class="btn" type="submit">Je veux tester</button>
+        </form>
+        <div class="form-msg" id="msg" role="status" aria-live="polite"></div>
+        <p class="cta-small">Pas de spam. Un email pour la bêta, un pour la sortie. Désinscription en un clic.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <a class="logo" href="#" style="font-size:18px"><span class="jar" style="font-size:22px">🫙</span> FermentLab</a>
+      <nav>
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="confidentialite.html#suppression">Supprimer mon compte</a>
+      </nav>
+      <span>© <span id="year">2026</span> FermentLab</span>
+    </div>
+  </footer>
+
+  <script>
+    // Clé publique Supabase (faite pour être exposée : la table n'accepte que des inscriptions).
+    const SUPABASE_URL = 'https://oooioaqyubuebuauhpfr.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_0xFaNxqt5ROKbebepLNndQ_28YnMvvJ';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Thème : clair / sombre, mémorisé si possible.
+    const root = document.documentElement;
+    try { const t = localStorage.getItem('fl-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+    document.getElementById('theme').addEventListener('click', () => {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('fl-theme', root.dataset.theme); } catch (e) {}
+    });
+
+    // Bordure de la barre au défilement.
+    const nav = document.getElementById('nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+    // Apparition des sections.
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12 }) : null;
+    document.querySelectorAll('.reveal').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
+
+    // Inscription à la bêta.
+    const form = document.getElementById('signup');
+    const msg = document.getElementById('msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (form.company.value) return; // robot
+      const email = form.email.value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'Cette adresse email ne semble pas valide.'; return; }
+      const btn = form.querySelector('button');
+      btn.disabled = true; msg.textContent = 'Inscription…';
+      try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+          method: 'POST',
+          headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ email, source: 'site' }),
+        });
+        if (res.ok || res.status === 409) {
+          msg.textContent = res.ok ? '🎉 C’est noté ! Vous serez parmi les premiers à tester FermentLab.' : '👍 Vous êtes déjà inscrit, à très vite !';
+          form.reset();
+        } else {
+          msg.textContent = 'Oups, l’inscription n’a pas marché. Réessayez dans un instant.';
+        }
+      } catch (err) {
+        msg.textContent = 'Pas de connexion. Réessayez dans un instant.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
