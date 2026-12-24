@@ -12,6 +12,7 @@ export interface RecipeFilters {
   difficulty: Difficulty | null;
   access: AccessFilter;
   favoritesOnly: boolean;
+  mineOnly: boolean;
 }
 
 export const DEFAULT_FILTERS: RecipeFilters = {
@@ -20,6 +21,7 @@ export const DEFAULT_FILTERS: RecipeFilters = {
   difficulty: null,
   access: 'all',
   favoritesOnly: false,
+  mineOnly: false,
 };
 
 /** Une recette est verrouillée si elle est Premium et que l'utilisateur ne l'est pas (sauf s'il en est l'auteur). */
@@ -52,10 +54,6 @@ export function useRecipes(filters: RecipeFilters) {
     setLoading(false);
   }, [userId]);
 
-  useEffect(() => {
-    load();
-  }, [load]);
-
   const toggleFavorite = useCallback(
     async (recipeId: string) => {
       if (!userId) return;
@@ -82,9 +80,10 @@ export function useRecipes(filters: RecipeFilters) {
         (!filters.family || r.family === filters.family) &&
         (!filters.difficulty || r.difficulty === filters.difficulty) &&
         (filters.access === 'all' || (filters.access === 'premium') === r.is_premium) &&
-        (!filters.favoritesOnly || favorites.has(r.id)),
+        (!filters.favoritesOnly || favorites.has(r.id)) &&
+        (!filters.mineOnly || r.author_id === userId),
     );
-  }, [recipes, filters, favorites]);
+  }, [recipes, filters, favorites, userId]);
 
   const counts = useMemo(
     () => ({ total: recipes.length, premium: recipes.filter((r) => r.is_premium).length }),
@@ -107,7 +106,7 @@ export function useRecipes(filters: RecipeFilters) {
  * Charge une recette et, si l'utilisateur y a droit, son contenu.
  * Pour une recette Premium verrouillée, la RLS ne renvoie aucun contenu : `content` reste null.
  */
-export function useRecipe(id: string | undefined) {
+export function useRecipe(id: string | undefined, refresh = 0) {
   const userId = useAuthStore((s) => s.session?.user.id);
   const isPremium = useIsPremium();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
@@ -131,7 +130,8 @@ export function useRecipe(id: string | undefined) {
       alive = false;
     };
     // isPremium : recharge le contenu juste après un achat.
-  }, [id, isPremium]);
+    // refresh : recharge après une modification.
+  }, [id, isPremium, refresh]);
 
   const locked = recipe ? isRecipeLocked(recipe, isPremium, userId) : false;
   return { recipe, content, locked, loading };

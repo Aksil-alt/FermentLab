@@ -27,6 +27,7 @@ export function TextField({ label, error, hint, suffix, multiline, onFocus, onBl
         }`}
       >
         <TextInput
+          accessibilityLabel={label}
           placeholderTextColor={colors.muted}
           multiline={multiline}
           onFocus={(e) => {

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import { useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { FlatList, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -28,6 +28,13 @@ export default function Recipes() {
   const [gateFor, setGateFor] = useState<Recipe | null>(null);
   const { recipes, counts, favorites, toggleFavorite, isLocked, loading, error, reload } = useRecipes(filters);
 
+  // Au retour de l'éditeur, la liste doit être à jour.
+  useFocusEffect(
+    useCallback(() => {
+      reload();
+    }, [reload]),
+  );
+
   const set = (patch: Partial<RecipeFilters>) => setFilters((f) => ({ ...f, ...patch }));
   const hasFilters = JSON.stringify(filters) !== JSON.stringify(DEFAULT_FILTERS);
 
@@ -37,9 +44,17 @@ export default function Recipes() {
         <View className="flex-1">
           <Text className="text-3xl font-bold text-bark-900 dark:text-linen-50">Recettes</Text>
           <Text className="mb-4 mt-1 text-sm text-bark-600 dark:text-linen-400">
-            {counts.total} recettes testées, dont {counts.premium} avancées en Premium.
+            {counts.total} recette{counts.total > 1 ? 's' : ''}, dont {counts.premium} avancées en Premium.
           </Text>
         </View>
+        <Pressable
+          onPress={() => router.push('/recipe/edit')}
+          accessibilityRole="button"
+          accessibilityLabel="Créer ma recette"
+          className="mr-2 mt-1 h-10 w-10 items-center justify-center rounded-full bg-linen-200 dark:bg-bark-800"
+        >
+          <Ionicons name="add" size={22} color={colors.primary} />
+        </Pressable>
         <Pressable
           onPress={() => router.push('/safety')}
           accessibilityLabel="Conseils de sécurité"
@@ -80,6 +95,7 @@ export default function Recipes() {
           <Chip key={a.key} label={a.label} selected={filters.access === a.key} onPress={() => set({ access: a.key })} />
         ))}
         <Chip label="Favoris" emoji="❤️" selected={filters.favoritesOnly} onPress={() => set({ favoritesOnly: !filters.favoritesOnly })} />
+        <Chip label="Mes recettes" emoji="✍️" selected={filters.mineOnly} onPress={() => set({ mineOnly: !filters.mineOnly })} />
       </ScrollView>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} className="-mx-5" contentContainerClassName="px-5">

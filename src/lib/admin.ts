@@ -1,4 +1,4 @@
-// Appels réservés aux administrateurs. La sécurité est assurée côté base
+// Appels réservés aux administrateurs, sauf l'enregistrement de ses propres recettes. La sécurité est assurée côté base
 // (RLS + fonctions qui vérifient is_admin()) : ces appels échouent pour un non-admin.
 
 import type { AdminStats, AdminUser, Recipe, RecipeContent, UserRole } from '@/types';
@@ -59,13 +59,21 @@ export function slugify(title: string) {
     .slice(0, 80);
 }
 
-/** Crée (id = null) ou met à jour une recette officielle et son contenu. Retourne l'id. */
-export async function saveRecipe(id: string | null, meta: RecipeInput, content: RecipeContentInput) {
+/**
+ * Crée (id = null) ou met à jour une recette et son contenu. Retourne l'id.
+ * authorId = null : recette officielle (réservé aux admins par la RLS).
+ */
+export async function saveRecipe(
+  id: string | null,
+  meta: RecipeInput,
+  content: RecipeContentInput,
+  authorId: string | null = null,
+) {
   const row = { ...meta, slug: meta.slug || slugify(meta.title) };
 
   const { data, error } = id
     ? await supabase.from('recipes').update(row).eq('id', id).select('id').single()
-    : await supabase.from('recipes').insert({ ...row, author_id: null }).select('id').single();
+    : await supabase.from('recipes').insert({ ...row, author_id: authorId }).select('id').single();
   if (error) {
     if (error.code === '23505') throw new Error('Une recette avec ce slug existe déjà.');
     throw new Error('Enregistrement impossible : ' + error.message);

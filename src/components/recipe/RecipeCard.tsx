@@ -54,7 +54,7 @@ export function RecipeCard({ recipe, favorite, locked, onPress, onToggleFavorite
             {recipe.is_premium ? <Badge label={locked ? '🔒 Premium' : '★ Premium'} tone="premium" /> : null}
             <Badge label={DIFFICULTY_LABELS[recipe.difficulty]} />
             <Badge label={`⏱ ${formatDurationRange(recipe.duration_min_days, recipe.duration_max_days)}`} />
-            {recipe.author_id ? <Badge label="Communauté" tone="success" /> : null}
+            {recipe.author_id ? <Badge label={recipe.is_public ? 'Communauté' : 'Privée'} tone={recipe.is_public ? 'success' : 'neutral'} /> : null}
           </View>
         </View>
       </Pressable>

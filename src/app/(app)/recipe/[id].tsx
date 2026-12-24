@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { PremiumGate } from '@/components/premium/PremiumGate';
@@ -14,11 +14,15 @@ import { PREMIUM_PERKS } from '@/content/premium';
 import { useRecipe } from '@/hooks/use-recipes';
 import { useTheme } from '@/hooks/use-theme';
 import { CATEGORIES, DIFFICULTY_LABELS, formatDurationRange } from '@/lib/ferment-catalog';
+import { useAuthStore } from '@/stores/auth-store';
 
 export default function RecipeDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { colors } = useTheme();
-  const { recipe, content, locked, loading } = useRecipe(id);
+  const [refresh, setRefresh] = useState(0);
+  useFocusEffect(useCallback(() => setRefresh((n) => n + 1), []));
+  const { recipe, content, locked, loading } = useRecipe(id, refresh);
+  const userId = useAuthStore((s) => s.session?.user.id);
   const [gateOpen, setGateOpen] = useState(false);
 
   if (!recipe) {
@@ -73,6 +77,16 @@ export default function RecipeDetail() {
         <StatTile label="Quantité" value={recipe.yield ?? '—'} />
         <StatTile label="Réussite" value={recipe.success_rate != null ? `${recipe.success_rate} %` : '—'} hint="en suivant la fiche" />
       </View>
+
+      {recipe.author_id === userId ? (
+        <Button
+          title="Modifier ma recette"
+          icon="create-outline"
+          variant="secondary"
+          className="mt-5"
+          onPress={() => router.push({ pathname: '/recipe/edit', params: { id: recipe.id } })}
+        />
+      ) : null}
 
       {recipe.equipment.length ? (
         <>
