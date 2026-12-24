@@ -11,7 +11,7 @@ export const PREMIUM_PERKS: { icon: IconName; title: string; body: string }[] = 
   { icon: 'sparkles', title: 'Analyse photo IA illimitée', body: `Au lieu de ${FREE_AI_ANALYSES_PER_MONTH} par mois : faites vérifier chaque bocal, à chaque étape.` },
   { icon: 'medkit', title: 'Guides de dépannage détaillés', body: 'Pour chaque recette, les problèmes courants, leurs causes et les solutions concrètes.' },
   { icon: 'stats-chart', title: 'Statistiques avancées', body: 'Réussite par type de fermentation, tendances de température et prédictions de fin.' },
-  { icon: 'storefront', title: 'Vendre sur la marketplace', body: 'Proposez vos starters, SCOBY, grains de kéfir et kits aux autres fermenteurs.' },
+  { icon: 'storefront', title: 'Vendre dans les annonces', body: 'Proposez vos kits, bocaux et souches à la vente. Les dons et échanges restent ouverts à tous.' },
   { icon: 'calendar', title: 'Nouveau contenu chaque mois', body: 'Recettes de saison et guides exclusifs ajoutés régulièrement.' },
 ];
 

@@ -23,6 +23,12 @@ export default function AppLayout() {
       <Stack.Screen name="fermentation/[id]/index" options={{ title: '' }} />
       <Stack.Screen name="fermentation/[id]/entry" options={{ title: 'Ajouter au journal', presentation: 'modal' }} />
       <Stack.Screen name="recipe/[id]" options={{ title: '' }} />
+      <Stack.Screen name="recipe/edit" options={{ title: '' }} />
+      <Stack.Screen name="community/[id]" options={{ title: '' }} />
+      <Stack.Screen name="listing/[id]" options={{ title: 'Annonce' }} />
+      <Stack.Screen name="listing/edit" options={{ title: '' }} />
+      <Stack.Screen name="messages/index" options={{ title: 'Messages' }} />
+      <Stack.Screen name="messages/[id]" options={{ title: '' }} />
       <Stack.Screen name="profile/edit" options={{ title: 'Mon profil' }} />
       <Stack.Screen name="premium" options={{ title: '', presentation: 'modal' }} />
       <Stack.Screen name="safety" options={{ title: 'Sécurité' }} />

@@ -191,3 +191,63 @@ export type NewFermentation = Pick<Fermentation, 'title' | 'category' | 'started
 
 export type NewEntry = Pick<FermentationEntry, 'fermentation_id' | 'kind'> &
   Partial<Pick<FermentationEntry, 'temperature_c' | 'ph' | 'observation' | 'logged_at'>>;
+
+/** Ligne de la vue public_feed. */
+export interface FeedItem
+  extends Pick<Fermentation, 'id' | 'user_id' | 'title' | 'category' | 'status' | 'started_at' | 'cover_photo_path' | 'created_at'>,
+    Author {
+  level: UserLevel;
+  like_count: number;
+  comment_count: number;
+  liked_by_me: boolean;
+}
+
+export type Author = Pick<Profile, 'username' | 'display_name' | 'avatar_path'>;
+
+export interface Comment {
+  id: string;
+  fermentation_id: string;
+  user_id: string;
+  body: string;
+  created_at: string;
+  author: Author | null;
+}
+
+export type ListingCategory = 'starter' | 'kit' | 'bocal' | 'materiel' | 'autre';
+export type ListingStatus = 'brouillon' | 'active' | 'epuisee' | 'archivee';
+
+export interface Listing {
+  id: string;
+  seller_id: string;
+  title: string;
+  description: string | null;
+  category: ListingCategory;
+  price_cents: number;
+  is_exchange: boolean;
+  photo_paths: string[];
+  ships_from: string | null;
+  status: ListingStatus;
+  created_at: string;
+  seller: Author | null;
+}
+
+export type ListingInput = Pick<
+  Listing,
+  'title' | 'description' | 'category' | 'price_cents' | 'is_exchange' | 'photo_paths' | 'ships_from' | 'status'
+>;
+
+export interface Message {
+  id: string;
+  conversation_id: string;
+  sender_id: string;
+  body: string;
+  created_at: string;
+}
+
+export interface Conversation {
+  id: string;
+  last_message_at: string;
+  listing: Pick<Listing, 'id' | 'title'> | null;
+  members: { user_id: string; last_read_at: string; profile: Author | null }[];
+  messages: Pick<Message, 'body' | 'sender_id' | 'created_at'>[];
+}

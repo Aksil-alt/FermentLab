@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import type { ComponentProps } from 'react';
+import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
@@ -15,6 +16,7 @@ import { BUCKETS, publicUrl } from '@/lib/supabase';
 import { useAuthStore, useIsAdmin, useIsPremium } from '@/stores/auth-store';
 import { useFermentationStore } from '@/stores/fermentation-store';
 import { type ThemePreference, useSettingsStore } from '@/stores/settings-store';
+import { deleteAccount } from '@/lib/account';
 import { showAlert } from '@/lib/alert';
 
 const THEMES: { key: ThemePreference; label: string; emoji: string }[] = [
@@ -44,6 +46,22 @@ export default function Profile() {
   const stats = useStats();
   const theme = useSettingsStore((s) => s.theme);
   const setTheme = useSettingsStore((s) => s.setTheme);
+
+  const [deleting, setDeleting] = useState(false);
+
+  async function removeAccount() {
+    if (!session) return;
+    setDeleting(true);
+    try {
+      await deleteAccount(session.user.id);
+      resetFermentations();
+      await signOut();
+    } catch (e) {
+      showAlert('Erreur', (e as Error).message);
+    } finally {
+      setDeleting(false);
+    }
+  }
 
   const displayName = profile?.display_name ?? profile?.username ?? 'Fermenteur';
 
@@ -92,6 +110,8 @@ export default function Profile() {
         <View className="h-px bg-linen-200 dark:bg-bark-700" />
         <Row icon="star-outline" label={isPremium ? 'Gérer mon abonnement' : 'Passer à Premium'} onPress={() => router.push('/premium')} />
         <View className="h-px bg-linen-200 dark:bg-bark-700" />
+        <Row icon="chatbubbles-outline" label="Mes messages" onPress={() => router.push('/messages')} />
+        <View className="h-px bg-linen-200 dark:bg-bark-700" />
         <Row icon="shield-checkmark-outline" label="Conseils de sécurité" onPress={() => router.push('/safety')} />
       </Card>
 
@@ -120,6 +140,19 @@ export default function Profile() {
                 await signOut();
               },
             },
+          ])
+        }
+      />
+      <Button
+        title="Supprimer mon compte"
+        variant="ghost"
+        size="sm"
+        className="mt-3"
+        loading={deleting}
+        onPress={() =>
+          showAlert('Supprimer votre compte ?', 'Profil, fermentations, photos, recettes, annonces et messages seront effacés. C’est définitif.', [
+            { text: 'Annuler', style: 'cancel' },
+            { text: 'Supprimer définitivement', style: 'destructive', onPress: removeAccount },
           ])
         }
       />

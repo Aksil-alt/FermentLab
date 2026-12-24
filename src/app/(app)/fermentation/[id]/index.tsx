@@ -22,7 +22,7 @@ export default function FermentationDetail() {
   const { colors } = useTheme();
   const fermentation = useFermentationStore((s) => s.items.find((f) => f.id === id));
   const detail = useFermentationStore((s) => s.details[id]);
-  const { fetchDetail, setStatus, remove } = useFermentationStore();
+  const { fetchDetail, setStatus, remove, update } = useFermentationStore();
   const cover = useSignedUrl(fermentation?.cover_photo_path);
 
   useEffect(() => {
@@ -69,18 +69,29 @@ export default function FermentationDetail() {
     ]);
   }
 
+  function toggleShared() {
+    update(fermentation!.id, { is_public: !fermentation!.is_public }).catch((e) => showAlert('Erreur', (e as Error).message));
+  }
+
   function openMenu() {
-    const actions = [active ? 'Terminer la fermentation' : 'Reprendre la fermentation', 'Supprimer', 'Annuler'];
+    const actions = [
+      active ? 'Terminer la fermentation' : 'Reprendre la fermentation',
+      fermentation!.is_public ? 'Rendre privée' : 'Partager avec la communauté',
+      'Supprimer',
+      'Annuler',
+    ];
     const handle = (i: number) => {
       if (i === 0) return active ? finish() : setStatus(fermentation!.id, 'en_cours');
-      if (i === 1) return confirmDelete();
+      if (i === 1) return toggleShared();
+      if (i === 2) return confirmDelete();
     };
     if (Platform.OS === 'ios') {
-      ActionSheetIOS.showActionSheetWithOptions({ options: actions, destructiveButtonIndex: 1, cancelButtonIndex: 2 }, handle);
+      ActionSheetIOS.showActionSheetWithOptions({ options: actions, destructiveButtonIndex: 2, cancelButtonIndex: 3 }, handle);
     } else {
       showAlert(fermentation!.title, undefined, [
         { text: actions[0], onPress: () => handle(0) },
-        { text: actions[1], style: 'destructive', onPress: () => handle(1) },
+        { text: actions[1], onPress: () => handle(1) },
+        { text: actions[2], style: 'destructive', onPress: () => handle(2) },
         { text: 'Annuler', style: 'cancel' },
       ]);
     }
@@ -168,6 +179,16 @@ export default function FermentationDetail() {
           <SectionHeader title="Notes" />
           <Text className="text-base leading-6 text-bark-800 dark:text-linen-100">{fermentation.notes}</Text>
         </>
+      ) : null}
+
+      {fermentation.is_public ? (
+        <Button
+          title="Voir dans la communauté"
+          icon="people-outline"
+          variant="secondary"
+          className="mt-5"
+          onPress={() => router.push(`/community/${fermentation.id}`)}
+        />
       ) : null}
 
       <SectionHeader title="Journal" />
