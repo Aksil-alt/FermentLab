@@ -2,6 +2,8 @@
 
 # dependencies
 node_modules/
+# Polices et images de la version web publiée
+!site/app/assets/node_modules/
 
 # Expo
 .expo/

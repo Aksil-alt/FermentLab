@@ -3,6 +3,12 @@
 Application mobile de suivi de fermentation maison : kombucha, kéfir, kimchi, miso, tempeh, levain, fromages végétaux…
 Journal de bord, analyse photo par IA, rappels intelligents, recettes et communauté.
 
+| Communauté | Annonces | Messages | Recettes perso |
+|---|---|---|---|
+| ![Fil](docs/captures/fil.png) | ![Annonces](docs/captures/annonces.png) | ![Messages](docs/captures/messages.png) | ![Recettes](docs/captures/recettes.png) |
+
+Projet personnel : l'app n'est pas publiée sur les stores. Elle se lance dans le navigateur ou avec Expo Go.
+
 **Stack** : Expo SDK 58 · Expo Router · NativeWind 4 (Tailwind) · Supabase (Auth, Postgres, Storage, Realtime, Edge Functions) · Zustand · OpenAI Vision · RevenueCat.
 
 ## Structure
@@ -15,9 +21,12 @@ FermentLab/
 │   │   ├── onboarding.tsx
 │   │   ├── (auth)/               # Connexion / inscription (email + Google)
 │   │   └── (app)/                # Zone connectée
-│   │       ├── (tabs)/           # Accueil, Recettes, Journal, Profil
+│   │       ├── (tabs)/           # Accueil, Recettes, Communauté, Journal, Profil
 │   │       ├── fermentation/     # Création, détail, ajout au journal (+ IA)
-│   │       ├── recipe/[id].tsx
+│   │       ├── recipe/           # Détail, éditeur de recette personnelle
+│   │       ├── community/        # Fermentation partagée : j'aime, commentaires
+│   │       ├── listing/          # Annonces : dons, échanges, ventes
+│   │       ├── messages/         # Messagerie en direct
 │   │       ├── profile/edit.tsx
 │   │       └── premium.tsx
 │   ├── components/               # UI réutilisable (ui/, fermentation/, recipe/, auth/)
@@ -44,7 +53,7 @@ npm install
 
 ### 2. Créer le projet Supabase
 1. Créez un projet gratuit sur [supabase.com](https://supabase.com).
-2. **SQL Editor** : exécutez `supabase/migrations/20261112000000_init.sql`, puis `supabase/seed.sql`.
+2. **SQL Editor** : exécutez tous les fichiers de `supabase/migrations/` dans l'ordre de leur nom, puis `supabase/seed.sql`.
 3. Copiez `.env.example` en `.env.local` et renseignez l'URL et la *publishable key* (Project Settings > API).
 
 ### 3. Lancer
@@ -99,10 +108,11 @@ Le statut Premium n'est modifiable que par le serveur (trigger `protect_premium_
 - [x] Accueil, création et détail de fermentation, journal avec photos, timeline
 - [x] Analyse IA, rappels intelligents, recettes avec filtres et favoris, statistiques, mode sombre
 - [x] Paywall RevenueCat
-- [ ] Écrans Communauté (feed, likes, commentaires) : tables, RLS et Realtime déjà en place
-- [ ] Messagerie d'échange de starters (`start_conversation` déjà en place)
-- [ ] Marketplace + paiements Stripe Connect (tables `listings` / `orders` déjà en place)
-- [ ] Création de recettes personnelles
+- [x] Communauté : fil public, j'aime, commentaires
+- [x] Messagerie en direct entre membres
+- [x] Annonces : dons et échanges pour tous, ventes en Premium (le paiement se règle entre membres)
+- [x] Création, modification et partage de recettes personnelles
+- [x] Suppression du compte et de toutes ses données depuis le profil
 
 ## Scripts
 ```bash
@@ -112,7 +122,4 @@ npx expo-doctor     # diagnostic des dépendances
 
 ## Site vitrine (`site/`)
 Page de présentation statique (HTML/CSS, aucune compilation) : `site/index.html` + `site/confidentialite.html`.
-- Le formulaire « Rejoindre la bêta » enregistre les emails dans la table `waitlist` (inscription publique, lecture réservée aux admins).
-- Remplacez `CONTACT_EMAIL` dans `site/confidentialite.html` par votre adresse de contact.
 - **Mise en ligne gratuite (Vercel)** : New Project → importer le dépôt GitHub → *Root Directory* = `site` → Framework *Other* → Deploy.
-- L'URL de `confidentialite.html` sert de politique de confidentialité et de page de suppression de compte pour le Play Store.

@@ -86,13 +86,9 @@
     .btn-primary { background: var(--moss); color: var(--bg); }
     .btn-primary:hover { background: var(--moss-strong); }
     .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
-    .play {
       display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px 10px 16px; border-radius: 14px;
       background: #111; color: #fff; text-decoration: none; border: 1px solid #333; position: relative;
     }
-    .play small { display: block; font-size: 11px; opacity: .75; line-height: 1.1; }
-    .play strong { display: block; font-size: 18px; line-height: 1.15; font-weight: 600; }
-    .play .soon { position: absolute; top: -10px; right: -10px; background: var(--clay); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
 
     /* Nav */
     nav.top { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid transparent; transition: border-color .2s; }
@@ -251,15 +247,7 @@
     }
     .cta-box h2 { font-size: clamp(30px, 4.6vw, 48px); }
     .cta-box p { margin: 14px auto 0; max-width: 560px; font-size: 18px; opacity: .88; }
-    form.signup { margin: 30px auto 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 520px; }
-    form.signup input[type=email] { flex: 1 1 260px; min-width: 0; padding: 15px 20px; border-radius: 999px; border: 0; font: inherit; font-size: 16px; background: #FAF6EE; color: #2B2219; }
-    form.signup input:focus { outline: 3px solid #A9D39E; }
-    form.signup button { background: #E0A06C; color: #2B2219; }
-    form.signup button:hover { background: #EBB385; }
-    form.signup button[disabled] { opacity: .7; cursor: wait; }
-    .form-msg { margin-top: 16px; min-height: 24px; font-weight: 600; }
     .cta-small { margin-top: 10px; font-size: 13px; opacity: .7; }
-    .hp { position: absolute; left: -9999px; }
 
     footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--ink-faint); font-size: 14px; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
@@ -290,7 +278,7 @@
       </div>
       <div class="nav-right">
         <button class="theme-toggle" id="theme" aria-label="Changer de thème" title="Changer de thème">◐</button>
-        <a class="btn btn-primary" href="#telecharger">Télécharger</a>
+        <a class="btn btn-primary" href="#telecharger">Essayer</a>
       </div>
     </div>
   </nav>
@@ -298,7 +286,7 @@
   <header class="hero">
     <div class="wrap">
       <div>
-        <span class="pill">🌱 Bêta ouverte sur Android</span>
+        <span class="pill">🌱 Projet personnel, code ouvert</span>
         <h1>Vos fermentations maison, <em>enfin maîtrisées.</em></h1>
         <p class="lead">
           Kombucha, kéfir, kimchi, levain, miso… FermentLab suit chaque bocal jour après jour,
@@ -306,12 +294,8 @@
           Fini les fermentations oubliées au fond du placard.
         </p>
         <div class="hero-cta">
-          <a class="play" href="#telecharger" aria-label="Bientôt sur Google Play">
-            <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path fill="#34A853" d="M1 1.3 14.6 14 1 26.7c-.4-.3-.6-.8-.6-1.4V2.7c0-.6.2-1.1.6-1.4Z"/><path fill="#FBBC04" d="m19.1 9.6-4.5 4.4 4.5 4.4 5-2.8c1.4-.8 1.4-2.4 0-3.2l-5-2.8Z"/><path fill="#EA4335" d="M14.6 14 1 26.7c.5.4 1.2.4 2 0l16.1-8.3-4.5-4.4Z"/><path fill="#4285F4" d="M14.6 14 19.1 9.6 3 1.3c-.8-.4-1.5-.4-2 0L14.6 14Z"/></svg>
-            <span><small>Bientôt sur</small><strong>Google Play</strong></span>
-            <span class="soon">Bientôt</span>
-          </a>
-          <a class="btn btn-ghost" href="app/">Essayer dans le navigateur →</a>
+          <a class="btn btn-primary" href="app/">Essayer dans le navigateur →</a>
+          <a class="btn btn-ghost" href="https://github.com/Aksil-alt/FermentLab">Voir le code</a>
         </div>
         <div class="hero-proof">
           <span>Gratuit pour commencer</span>
@@ -426,7 +410,7 @@
         </article>
         <article class="feature reveal">
           <div class="ico">🤝</div>
-          <h3>Communauté <span class="soon-tag">Bientôt</span></h3>
+          <h3>Communauté</h3>
           <p>Partagez vos réussites, échangez des SCOBY et grains de kéfir avec les fermenteurs près de chez vous.</p>
         </article>
       </div>
@@ -540,8 +524,7 @@
       </div>
       <div class="faq reveal">
         <details><summary>FermentLab est-il vraiment gratuit ?</summary><p>Oui. Le suivi des fermentations, le journal, les rappels, 7 recettes complètes et 3 analyses IA par mois sont gratuits, sans limite de durée. Premium est optionnel et résiliable à tout moment.</p></details>
-        <details><summary>Quand l’appli sera-t-elle sur le Play Store ?</summary><p>Très bientôt : FermentLab est en bêta. Inscrivez-vous ci-dessous pour devenir bêta-testeur et l’installer avant tout le monde, puis être prévenu le jour de la sortie.</p></details>
-        <details><summary>Et sur iPhone ?</summary><p>La version Android arrive en premier. La version iPhone est prévue ensuite : laissez votre email pour être prévenu.</p></details>
+        <details><summary>L’appli est-elle sur le Play Store ?</summary><p>Non. FermentLab est un projet personnel : l’appli s’utilise dans le navigateur, ou sur Android et iPhone avec Expo Go à partir du code source.</p></details>
         <details><summary>Je n’ai jamais rien fait fermenter. C’est pour moi ?</summary><p>Oui. Les recettes « débutant » (kéfir, kombucha, kimchi doux, pickles…) sont expliquées pas à pas, avec les erreurs à éviter et un guide de sécurité.</p></details>
         <details><summary>L’analyse IA peut-elle se tromper ?</summary><p>Oui, comme tout outil. Elle aide à repérer les signes normaux et les signaux d’alerte, mais ne remplace pas votre jugement. En cas de doute sur une moisissure, la règle reste la même : on jette.</p></details>
         <details><summary>Que deviennent mes données ?</summary><p>Vos fermentations et photos sont privées par défaut et ne sont jamais revendues. Vous pouvez supprimer votre compte et toutes vos données à tout moment. Détails dans la <a href="confidentialite.html">politique de confidentialité</a>.</p></details>
@@ -553,16 +536,10 @@
     <div class="wrap">
       <div class="cta-box reveal">
         <span style="font-size:52px">🫙</span>
-        <h2 style="margin-top:8px">Rejoignez la bêta FermentLab</h2>
-        <p>Laissez votre email : vous recevrez l’accès à la bêta Android en avant-première, puis un message le jour de la sortie sur Google Play.</p>
-        <form class="signup" id="signup" novalidate>
-          <label class="hp">Ne pas remplir <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
-          <input type="email" name="email" placeholder="votre@email.fr" autocomplete="email" required aria-label="Votre adresse email" />
-          <button class="btn" type="submit">Je veux tester</button>
-        </form>
-        <div class="form-msg" id="msg" role="status" aria-live="polite"></div>
-        <p style="margin-top:18px"><a href="app/" style="color:#FAF6EE;font-weight:600">Ou essayez tout de suite la version web →</a></p>
-        <p class="cta-small">Pas de spam. Un email pour la bêta, un pour la sortie. Désinscription en un clic.</p>
+        <h2 style="margin-top:8px">Essayez FermentLab</h2>
+        <p>La version web s’ouvre directement dans votre navigateur, sans rien installer.</p>
+        <p style="margin-top:18px"><a class="btn" href="app/">Ouvrir la version web</a></p>
+        <p class="cta-small"><a href="https://github.com/Aksil-alt/FermentLab" style="color:inherit">Le code source est sur GitHub</a></p>
       </div>
     </div>
   </section>
@@ -581,10 +558,6 @@
   </footer>
 
   <script>
-    // Clé publique Supabase (faite pour être exposée : la table n'accepte que des inscriptions).
-    const SUPABASE_URL = 'https://oooioaqyubuebuauhpfr.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_0xFaNxqt5ROKbebepLNndQ_28YnMvvJ';
-
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // Thème : clair / sombre, mémorisé si possible.
@@ -607,35 +580,6 @@
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: .12 }) : null;
     document.querySelectorAll('.reveal').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
-
-    // Inscription à la bêta.
-    const form = document.getElementById('signup');
-    const msg = document.getElementById('msg');
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (form.company.value) return; // robot
-      const email = form.email.value.trim().toLowerCase();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'Cette adresse email ne semble pas valide.'; return; }
-      const btn = form.querySelector('button');
-      btn.disabled = true; msg.textContent = 'Inscription…';
-      try {
-        const res = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
-          method: 'POST',
-          headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({ email, source: 'site' }),
-        });
-        if (res.ok || res.status === 409) {
-          msg.textContent = res.ok ? '🎉 C’est noté ! Vous serez parmi les premiers à tester FermentLab.' : '👍 Vous êtes déjà inscrit, à très vite !';
-          form.reset();
-        } else {
-          msg.textContent = 'Oups, l’inscription n’a pas marché. Réessayez dans un instant.';
-        }
-      } catch (err) {
-        msg.textContent = 'Pas de connexion. Réessayez dans un instant.';
-      } finally {
-        btn.disabled = false;
-      }
-    });
   </script>
 </body>
 </html>
